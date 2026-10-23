@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <meta charset="utf-8" />
+      <link href="assets/css/favicon-32x32.png" rel="icon" type="image/png" />
+      <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+      <title>Custom Hand Fans Abuja | Designed, Printed, Delivered | Dutrun Prints</title>
+      <meta name="description"
+            content="Order premium custom hand fans in Abuja. Choose from rectangle, semi-circle, hexagon, and custom wedding shapes. Fast 3-4 days delivery, free Abuja shipping!" />
+
+      <!-- Tailwind CSS & Custom Styles -->
+      <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+      <link href="assets/css/index.css" rel="stylesheet" />
+      <link href="assets/css/index-j0vTL9lt-tailwind-proof.css" rel="stylesheet" />
+
+      <!-- AOS CSS -->
+      <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+      <style>
+            #calculator-shapes {
+                  --fan-card-border: #e5e7eb;
+                  --fan-card-border-active: #ff4c00;
+                  --fan-card-surface: #ffffff;
+                  --fan-card-image-surface: #fafafa;
+                  --fan-card-text: #111827;
+                  --fan-card-muted: #6b7280;
+                  --fan-card-shadow: 0 4px 12px rgba(17, 24, 39, 0.05);
+                  --fan-card-shadow-hover: 0 14px 28px rgba(17, 24, 39, 0.08);
+            }
+
+            #calculator-shapes .shapes-grid {
+                  grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+                  gap: 28px;
+                  align-items: stretch;
+            }
+
+            #calculator-shapes .shape-card {
+                  appearance: none;
+                  width: 100%;
+                  background: var(--fan-card-surface);
+                  border: 1px solid var(--fan-card-border);
+                  border-radius: 16px;
+                  padding: 22px;
+                  cursor: pointer;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 0;
+                  text-align: center;
+                  font-family: inherit;
+                  box-shadow: var(--fan-card-shadow);
+                  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            }
+
+            #calculator-shapes .shape-card:hover {
+                  transform: translateY(-4px);
+                  border-color: rgba(255, 76, 0, 0.38);
+                  box-shadow: var(--fan-card-shadow-hover);
+            }
+
+            #calculator-shapes .shape-card:focus-visible {
+                  outline: 3px solid rgba(255, 76, 0, 0.25);
+                  outline-offset: 3px;
+            }
+
+            #calculator-shapes .shape-card.active {
+                  background-color: #fffaf7;
+                  border-color: var(--fan-card-border-active);
+                  box-shadow: 0 10px 24px rgba(255, 76, 0, 0.14);
+            }
+
+            #calculator-shapes .shape-card.active::after {
+                  content: none;
+            }
+
+            #calculator-shapes .shape-card__img-container {
+                  width: 100%;
+                  height: auto;
+                  aspect-ratio: 1 / 1;
+                  margin-bottom: 24px;
+                  padding: 12px;
+                  border-radius: 10px;
+                  background: var(--fan-card-image-surface);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+            }
+
+            #calculator-shapes .shape-card__img-container img {
+                  width: 100%;
+                  height: 100%;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+            }
+
+            #calculator-shapes .shape-card h3 {
+                  max-width: 100%;
+                  min-width: 0;
+                  margin: 0 0 12px;
+                  color: var(--fan-card-text);
+                  font-size: 20px;
+                  font-weight: 800;
+                  line-height: 1.2;
+            }
+
+            #calculator-shapes .shape-card p {
+                  max-width: 100%;
+                  min-width: 0;
+                  margin: 0;
+                  color: var(--fan-card-muted);
+                  font-size: 13px;
+                  font-weight: 600;
+                  line-height: 1.4;
+                  white-space: nowrap;
+                  overflow-wrap: normal;
+                  word-break: normal;
+            }
+
+            @media screen and (min-width: 1500px) {
+                  #calculator-shapes .shape-card {
+                        padding: 24px;
+                  }
+
+                  #calculator-shapes .shape-card h3 {
+                        font-size: 22px;
+                  }
+
+                  #calculator-shapes .shape-card p {
+                        font-size: 16px;
+                  }
+            }
+
+            @media screen and (max-width: 768px) {
+                  #calculator-shapes .shapes-grid {
+                        display: flex !important;
+                        overflow-x: auto !important;
+                        gap: 16px !important;
+                        padding: 4px 2px 14px !important;
+                        scroll-snap-type: x mandatory !important;
+                  }
+
+                  #calculator-shapes .shape-card {
+                        flex: 0 0 min(calc(100vw - 112px), 300px) !important;
+                        padding: 16px !important;
+                        scroll-snap-align: start !important;
+                  }
+
+                  #calculator-shapes .shape-card__img-container {
+                        height: auto !important;
+                        aspect-ratio: 1 / 1 !important;
+                        margin-bottom: 18px !important;
+                        padding: 8px !important;
+                  }
+
+                  #calculator-shapes .shape-card h3 {
+                        font-size: 18px !important;
+                        line-height: 1.2 !important;
+                        margin: 0 0 8px !important;
+                        white-space: normal !important;
+                        overflow: visible !important;
+                        text-overflow: clip !important;
+                  }
+
+                  #calculator-shapes .shape-card p {
+                        font-size: 13px !important;
+                        line-height: 1.35 !important;
+                        white-space: normal !important;
+                        overflow: visible !important;
+                        text-overflow: clip !important;
+                  }
+            }
+      </style>
+</head>
+
+<body data-aos-delay="50" data-aos-duration="1000" data-aos-easing="ease-out">
+      <div id="root">
+            <div style="background-color: rgb(32, 30, 30); padding-top: 24px;">
+                  <!-- Header (Consistent with main site) -->
+                  <header class="header">
+                        <a class="header-logo" href="index.html">
+                              <img alt="logo" height="40" src="assets/img/DUTRUN .webp" width="100%" />
+                        </a>
+                        <div class="nav" id="primary-menu">
+                              <a href="index.html#about">About</a>
+                              <a href="index.html#services">Services</a>
+                              <a href="index.html#featured">Featured</a>
+                              <a href="index.html#portfolio">Portfolio</a>
+                              <a href="index.html#tracking">Track Order</a>
+                              <a href="index.html#testimonials">Testimonials</a>
+                        </div>
+                        <div class="header-controls">
+                              <button class="button button-tertiary open-contact-modal" type="button">Contact
+                                    Us</button>
+                              <div class="hamburger">
+                                    <div class="line"></div>
+                                    <div class="line"></div>
+                                    <div class="line"></div>
+                              </div>
+                        </div>
+                  </header>
+
+                  <!-- Wood Hero Section -->
+                  <section class="fans-hero" data-aos="fade-down">
+                        <!-- Hanging Custom Fans mockup -->
+                        <div class="fans-hero__hanging-container">
+                              <img class="fans-hero__hanging-fan" src="assets/img/handfans/hand fan 3.webp"
+                                    alt="Combo for Cravings Hand Fan" />
+                              <img class="fans-hero__hanging-fan" src="assets/img/handfans/hand fan 1.webp"
+                                    alt="Micheal Ojo Memorial Hand Fan" />
+                              <img class="fans-hero__hanging-fan" src="assets/img/handfans/hand fan 5.webp"
+                                    alt="Website Tech Hand Fan" />
+                              <img class="fans-hero__hanging-fan" src="assets/img/handfans/hand fan 4.webp"
+                                    alt="Tracy & Gabriel Wedding Hand Fan" />
+                        </div>
+                        <div class="fans-hero__content">
+                              <h1>Order Custom Hand Fans in Abuja</h1>
+                              <p class="subheadline">Designed. <span class="orange-text">Printed.</span> Delivered in
+                                    3–4 Days.</p>
+                              <div class="fans-hero__ctas">
+                                    <a href="#calculator" class="button btn-orange">ORDER NOW</a>
+                                    <a href="https://wa.me/2347074290975?text=Hello%20Dutrun%20Prints,%20I'm%20interested%20in%20ordering%20Custom%20Hand%20Fans."
+                                          target="_blank" class="button btn-whatsapp">
+                                          <!-- WhatsApp Icon -->
+                                          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+                                                width="24" height="24" alt="WhatsApp Icon"
+                                                style="display: inline-block;" />
+                                          <span>CHAT ON WHATSAPP</span>
+                                    </a>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- Trust Badges Bar -->
+                  <div class="trust-badges-bar" data-aos="fade-up">
+                        <div class="trust-badge-item">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                              </svg>
+                              <span>Minimum Order 100 Pieces</span>
+                        </div>
+                        <div class="trust-badge-item">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                              </svg>
+                              <span>FREE Design On Every Order</span>
+                        </div>
+                        <div class="trust-badge-item">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                              </svg>
+                              <span>3-4 Working Days Fast Delivery</span>
+                        </div>
+                        <div class="trust-badge-item">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10M13 16h4M17 16a2 2 0 002-2v-5a1 1 0 00-1-1h-3M13 12h4" />
+                              </svg>
+                              <span>Free Delivery Within Abuja</span>
+                        </div>
+                        <div class="trust-badge-item">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                              </svg>
+                              <span>Bulk Discounts for 500pcs & Above</span>
+                        </div>
+                        <div class="trust-badge-item">
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                          d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                              </svg>
+                              <span>Premium Quality Guaranteed</span>
+                        </div>
+                  </div>
+
+                  <!-- Shapes Section -->
+                  <section class="fans-section" id="calculator-shapes" data-aos="fade-up">
+                        <div class="fans-section__header">
+                              <h2>Browse Our Hand Fan Shapes</h2>
+                              <span class="fans-section__link"
+                                    style="color: #6b7280; font-size: 14px; font-weight: 600;">Click a shape you like to
+                                    customize</span>
+                        </div>
+                        <div class="shapes-grid">
+                              <button class="shape-card active" data-shape="Rectangle Fan" type="button"
+                                    aria-pressed="true">
+                                    <div class="shape-card__img-container">
+                                          <img src="assets/img/handfans/hand fan dimension3.webp" loading="lazy"
+                                                decoding="async"
+                                                alt="Rectangle Fan dimension guide showing 7.2 inch width, 8 inch height, and 5 inch handle" />
+                                    </div>
+                                    <h3>Rectangle Fan</h3>
+                                    <p>7.2&quot; Width | 8&quot; Height | 5&quot; Handle</p>
+                              </button>
+                              <button class="shape-card" data-shape="Semi Circle Fan" type="button"
+                                    aria-pressed="false">
+                                    <div class="shape-card__img-container">
+                                          <img src="assets/img/handfans/hand fan dimension4.webp" loading="lazy"
+                                                decoding="async"
+                                                alt="Semi Circle Fan dimension guide showing 7.2 inch width, 8 inch height, and 5 inch handle" />
+                                    </div>
+                                    <h3>Semi Circle Fan</h3>
+                                    <p>7.2&quot; Width | 8&quot; Height | 5&quot; Handle</p>
+                              </button>
+                              <button class="shape-card" data-shape="Wedding Fan" type="button" aria-pressed="false">
+                                    <div class="shape-card__img-container">
+                                          <img src="assets/img/handfans/hand fan dimension2.webp" loading="lazy"
+                                                decoding="async"
+                                                alt="Wedding Fan dimension guide showing 7.2 inch width, 8 inch height, and 5 inch handle" />
+                                    </div>
+                                    <h3>Wedding Fan</h3>
+                                    <p>7.2&quot; Width | 8&quot; Height | 5&quot; Handle</p>
+                              </button>
+                              <button class="shape-card" data-shape="Hexagon Fan" type="button" aria-pressed="false">
+                                    <div class="shape-card__img-container">
+                                          <img src="assets/img/handfans/hand fan dimension1.webp" loading="lazy"
+                                                decoding="async"
+                                                alt="Hexagon Fan dimension guide showing 7.2 inch width, 8 inch height, and 5 inch handle" />
+                                    </div>
+                                    <h3>Hexagon Fan</h3>
+                                    <p>7.2&quot; Width | 8&quot; Height | 5&quot; Handle</p>
+                              </button>
+                              <button class="shape-card" data-shape="Heart Fan" type="button" aria-pressed="false">
+                                    <div class="shape-card__img-container">
+                                          <img src="assets/img/handfans/hand fan dimension6.webp" loading="lazy"
+                                                decoding="async"
+                                                alt="Heart Fan dimension guide showing 7.2 inch width, 8 inch height, and 5 inch handle" />
+                                    </div>
+                                    <h3>Heart Fan</h3>
+                                    <p>7.2&quot; Width | 8&quot; Height | 5&quot; Handle</p>
+                              </button>
+                        </div>
+                  </section>
+
+                  <!-- Calculator Section -->
+                  <section class="fans-section" id="calculator" data-aos="fade-up">
+                        <div class="calculator-container">
+                              <div class="calc-inputs">
+                                    <h2>Instant Price Calculator</h2>
+                                    <p class="lead">Configure your custom hand fans and get an instant pricing summary
+                                          below.</p>
+
+                                    <!-- SECTION 1: Specifications -->
+                                    <div class="calc-section">
+                                          <h3 class="calc-section-title">
+                                                <span class="calc-section-step">1</span>
+                                                Choose Specifications
+                                          </h3>
+
+                                          <!-- Shape Selector -->
+                                          <!-- Shape Selected (Read-only status with link to shapes section) -->
+                                          <div class="calc-group">
+                                                <label>Selected Shape</label>
+                                                <select id="calc-shape" style="display: none;">
+                                                      <option value="Rectangle Fan" selected>Rectangle Fan</option>
+                                                      <option value="Semi Circle Fan">Semi Circle Fan</option>
+                                                      <option value="Wedding Fan">Wedding Fan</option>
+                                                      <option value="Hexagon Fan">Hexagon Fan</option>
+                                                      <option value="Heart Fan">Heart Fan</option>
+                                                </select>
+                                                <div
+                                                      style="display: flex; align-items: center; justify-content: space-between; width: 100%; border: 1px solid #d1d5db; padding: 12px 14px; border-radius: 8px; background-color: #f9fafb;">
+                                                      <span id="selected-shape-name"
+                                                            style="font-size: 15px; font-weight: 700; color: #ff4c00;">Rectangle
+                                                            Fan</span>
+                                                      <a href="#calculator-shapes" id="btn-change-shape"
+                                                            style="font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: underline; cursor: pointer;">Change
+                                                            Shape</a>
+                                                </div>
+                                          </div>
+
+                                          <!-- Quantity & Options Row -->
+                                          <div class="calc-form-row">
+                                                <div class="calc-group">
+                                                      <label for="calc-qty">Quantity (Min. 100)</label>
+                                                      <div class="quantity-selector-container">
+                                                            <div class="quantity-input-wrapper">
+                                                                  <button type="button" class="qty-btn"
+                                                                        id="qty-minus">—</button>
+                                                                  <input type="number" id="calc-qty" value="100"
+                                                                        min="100" placeholder="100" />
+                                                                  <button type="button" class="qty-btn"
+                                                                        id="qty-plus">+</button>
+                                                            </div>
+                                                            <div class="quantity-presets">
+                                                                  <button type="button" class="qty-preset active"
+                                                                        data-preset="100">100</button>
+                                                                  <button type="button" class="qty-preset"
+                                                                        data-preset="200">200</button>
+                                                                  <button type="button" class="qty-preset"
+                                                                        data-preset="500">500</button>
+                                                                  <button type="button" class="qty-preset"
+                                                                        data-preset="1000">1,000</button>
+                                                                  <button type="button" class="qty-preset"
+                                                                        data-preset="2500">2,500</button>
+                                                            </div>
+                                                      </div>
+                                                </div>
+
+                                                <div class="calc-group" style="justify-content: flex-start; gap: 16px;">
+                                                      <div
+                                                            style="display: flex; flex-direction: column; gap: 16px; width: 100%;">
+                                                            <div class="calc-group">
+                                                                  <label>Printing Option</label>
+                                                                  <select id="calc-printing" style="display: none;">
+                                                                        <option value="single" selected>Single Sided
+                                                                        </option>
+                                                                        <option value="double">Double Sided</option>
+                                                                  </select>
+                                                                  <div class="segment-selector" id="printing-selector">
+                                                                        <button type="button" class="segment-btn active"
+                                                                              data-value="single">Single Sided</button>
+                                                                        <button type="button" class="segment-btn"
+                                                                              data-value="double">Double Sided</button>
+                                                                  </div>
+                                                            </div>
+
+                                                      </div>
+                                                </div>
+                                          </div>
+                                    </div>
+
+                                    <!-- SECTION 2: Delivery -->
+                                    <div class="calc-section">
+                                          <h3 class="calc-section-title">
+                                                <span class="calc-section-step">2</span>
+                                                Delivery Information
+                                          </h3>
+
+                                          <div class="calc-form-row">
+                                                <div class="calc-group">
+                                                      <label>Delivery Region</label>
+                                                      <select id="calc-location" style="display: none;">
+                                                            <option value="abuja" selected>Abuja (Free Delivery)
+                                                            </option>
+                                                            <option value="outside_abuja">Outside Abuja (₦7,000
+                                                                  Delivery)
+                                                            </option>
+                                                            <option value="outside_nigeria">Outside Nigeria (To be
+                                                                  communicated)</option>
+                                                      </select>
+                                                      <div class="segment-selector" id="location-selector"
+                                                            style="flex-wrap: wrap; gap: 4px;">
+                                                            <button type="button" class="segment-btn active"
+                                                                  data-value="abuja"
+                                                                  style="font-size: 12px; padding: 8px 6px;">Abuja
+                                                                  (Free)</button>
+                                                            <button type="button" class="segment-btn"
+                                                                  data-value="outside_abuja"
+                                                                  style="font-size: 12px; padding: 8px 6px;">Outside
+                                                                  Abuja
+                                                                  (₦7K)</button>
+                                                            <button type="button" class="segment-btn"
+                                                                  data-value="outside_nigeria"
+                                                                  style="font-size: 12px; padding: 8px 6px;">Outside
+                                                                  Nigeria
+                                                                  (To be communicated)</button>
+                                                      </div>
+                                                </div>
+                                                <div class="calc-group">
+                                                      <label for="calc-address">Full Delivery Address</label>
+                                                      <textarea id="calc-address" rows="2"
+                                                            placeholder="Street address, city, state..."></textarea>
+                                                </div>
+                                          </div>
+                                    </div>
+
+                                    <!-- SECTION 3: Contact Details -->
+                                    <div class="calc-section">
+                                          <h3 class="calc-section-title">
+                                                <span class="calc-section-step">3</span>
+                                                Contact Details
+                                          </h3>
+
+                                          <div class="calc-form-row triple">
+                                                <div class="calc-group">
+                                                      <label for="calc-name">Full Name</label>
+                                                      <input type="text" id="calc-name" placeholder="Your Full Name" />
+                                                </div>
+                                                <div class="calc-group">
+                                                      <label for="calc-email">Email Address</label>
+                                                      <input type="email" id="calc-email"
+                                                            placeholder="Your Email Address" />
+                                                </div>
+                                                <div class="calc-group">
+                                                      <label for="calc-phone">Phone Number</label>
+                                                      <input type="tel" id="calc-phone"
+                                                            placeholder="Your Phone Number" />
+                                                </div>
+                                          </div>
+                                    </div>
+                              </div>
+
+                              <div class="calc-summary">
+                                    <div>
+                                          <h3>Price Summary</h3>
+                                          <div class="calc-summary-row">
+                                                <span>Subtotal</span>
+                                                <span id="summary-subtotal">₦35,000</span>
+                                          </div>
+                                          <div class="calc-summary-row">
+                                                <span>Delivery</span>
+                                                <span id="summary-delivery">FREE</span>
+                                          </div>
+                                          <div class="calc-summary-row">
+                                                <span>VAT (0%)</span>
+                                                <span>NO</span>
+                                          </div>
+                                          <div class="calc-summary-row total">
+                                                <span>Total</span>
+                                                <span class="orange-text" id="summary-total">₦35,000</span>
+                                          </div>
+                                    </div>
+
+                                    <!-- Artwork Upload Section (Pre-payment) -->
+                                    <div class="calc-artwork-section">
+                                          <div class="upload-subtitle" style="color: #fff;">You have a design already?
+                                          </div>
+                                          <div class="upload-title" style="color: #fff;">Upload Your Artwork</div>
+                                          <div class="upload-subtitle" style="color: #9ca3af;">For Best Results, Upload
+                                                PDF Format</div>
+
+                                          <!-- Drag & Drop Zone -->
+                                          <div class="upload-dropzone" id="artwork-dropzone"
+                                                style="background-color: #1f2937; border-color: #374151;">
+                                                <svg class="cloud-icon" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                      viewBox="0 0 24 24" stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1.5"
+                                                            d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="1.5" d="M12 11v6m0-6l-3 3m3-3l3 3" />
+                                                </svg>
+                                                <p style="color: #fff;">Drag & Drop your file here</p>
+                                                <span class="or" style="color: #9ca3af;">or</span>
+                                                <button class="btn-browse" type="button" id="btn-browse-trigger">Browse
+                                                      Files</button>
+                                                <span class="upload-limit" style="color: #9ca3af;">All File Types (Max
+                                                      50MB)</span>
+                                          </div>
+
+                                          <!-- Hidden File Input -->
+                                          <input type="file" id="artwork-file-input" style="display: none;">
+
+                                          <!-- Simulated Upload Progress Card (hidden by default) -->
+                                          <div class="upload-progress-card" id="upload-progress-card"
+                                                style="display: none; background-color: #1f2937; border-color: #374151;">
+                                                <div class="file-icon" id="upload-file-icon-badge"
+                                                      style="background-color: #374151; color: #ef4444; font-size: 11px;">
+                                                      FILE</div>
+                                                <div class="file-info">
+                                                      <div class="file-name-row">
+                                                            <span class="file-name" id="uploaded-file-name"
+                                                                  style="color: #fff;">filename.pdf</span>
+                                                            <span class="file-size" id="uploaded-file-size"
+                                                                  style="color: #9ca3af;">0.0 MB</span>
+                                                      </div>
+                                                      <div class="progress-bar-bg" style="background-color: #374151;">
+                                                            <div class="progress-bar-fill" id="upload-progress-fill">
+                                                            </div>
+                                                      </div>
+                                                </div>
+                                                <button class="btn-remove-file" id="btn-remove-file" title="Remove file"
+                                                      type="button">
+                                                      <svg style="width: 18px; height: 18px;" fill="none"
+                                                            viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                                  stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                      </svg>
+                                                </button>
+                                          </div>
+
+                                          <!-- Request Free Design Box -->
+                                          <div class="free-design-box" id="free-design-box"
+                                                style="border-top-color: #374151;">
+                                                <div class="free-design-title" style="color: #d1d5db;">Don't have a
+                                                      design?</div>
+                                                <button class="btn-outline-orange" type="button"
+                                                      id="btn-request-design">Request Free Design</button>
+                                          </div>
+
+                                          <!-- Request Free Design Status (hidden by default) -->
+                                          <div class="free-design-status" id="free-design-status"
+                                                style="display: none; background-color: rgba(37, 99, 235, 0.15); border-color: #2563eb; flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; border-radius: 12px; border: 1px solid #2563eb;">
+                                                <div
+                                                      style="display: flex; align-items: center; gap: 12px; position: relative; width: 100%;">
+                                                      <div class="design-icon"
+                                                            style="background-color: #1e3a8a; color: #60a5fa; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">
+                                                            ✨</div>
+                                                      <div class="free-design-status-text"
+                                                            style="flex-grow: 1; text-align: left;">
+                                                            <h5
+                                                                  style="color: #93c5fd; margin: 0; font-size: 13px; font-weight: 600;">
+                                                                  Free Design Requested</h5>
+                                                            <p
+                                                                  style="color: #bfdbfe; font-size: 11px; margin: 0; line-height: 1.4;">
+                                                                  Dutrun Prints team will design for you at no extra
+                                                                  cost.</p>
+                                                      </div>
+                                                      <button class="btn-remove-file" id="btn-cancel-design"
+                                                            title="Change option" type="button"
+                                                            style="background: none; border: none; color: #9ca3af; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                                                            <svg style="width: 18px; height: 18px;" fill="none"
+                                                                  viewBox="0 0 24 24" stroke="currentColor">
+                                                                  <path stroke-linecap="round" stroke-linejoin="round"
+                                                                        stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                            </svg>
+                                                      </button>
+                                                </div>
+
+                                                <!-- Specifications Form -->
+                                                <div class="free-design-form"
+                                                      style="text-align: left; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 12px;">
+                                                      <div>
+                                                            <label
+                                                                  style="font-size: 12px; font-weight: 600; color: #93c5fd; display: block; margin-bottom: 6px;">Design
+                                                                  Wording & Preferences</label>
+                                                            <textarea id="calc-design-desc"
+                                                                  placeholder="Enter color preferences, text content, theme, or styling instructions..."
+                                                                  rows="3"
+                                                                  style="width: 100%; border-radius: 8px; border: 1px solid #3b82f6; background-color: rgba(17, 24, 39, 0.8); color: #fff; padding: 10px; font-size: 13px; font-family: inherit; resize: vertical; box-sizing: border-box;"></textarea>
+                                                      </div>
+
+                                                      <div>
+                                                            <label
+                                                                  style="font-size: 12px; font-weight: 600; color: #93c5fd; display: block; margin-bottom: 6px;">Attach
+                                                                  Logos / Reference Images</label>
+                                                            <button class="btn-browse" type="button"
+                                                                  id="btn-attach-files"
+                                                                  style="padding: 8px 16px; font-size: 11px; background-color: #2563eb; box-shadow: none; display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer; border-radius: 8px; color: #fff; font-weight: 750;">
+                                                                  <svg style="width: 14px; height: 14px;" fill="none"
+                                                                        viewBox="0 0 24 24" stroke="currentColor">
+                                                                        <path stroke-linecap="round"
+                                                                              stroke-linejoin="round" stroke-width="2"
+                                                                              d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                                                                  </svg>
+                                                                  Attach Files
+                                                            </button>
+                                                            <input type="file" id="design-attachment-input"
+                                                                  accept="image/*,application/pdf" multiple
+                                                                  style="display: none;">
+                                                      </div>
+
+                                                      <!-- Attached Files List -->
+                                                      <div id="attached-files-list"
+                                                            style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
+                                                      </div>
+                                                </div>
+                                          </div>
+                                    </div>
+
+                                    <button class="button btn-orange" id="btn-proceed">PROCEED TO ORDER</button>
+                              </div>
+
+                              <!-- Trust footer inside calculator -->
+                              <div class="calc-trust-footer">
+                                    <div class="calc-trust-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                          </svg>
+                                          <span>Secure Payment (Paystack)</span>
+                                    </div>
+                                    <div class="calc-trust-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                          </svg>
+                                          <span>100% Safe - Payment Protected</span>
+                                    </div>
+                                    <div class="calc-trust-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                                          </svg>
+                                          <span>Instant Receipt via Email & WhatsApp</span>
+                                    </div>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- How Ordering Works Section -->
+                  <section class="fans-section"
+                        style="background-color: #fafafa; border-top: 1px solid #eee; border-bottom: 1px solid #eee;"
+                        data-aos="fade-up">
+                        <div class="fans-section__header" style="justify-content: center;">
+                              <h2 style="font-size: 32px; text-align: center;">How Ordering Works</h2>
+                        </div>
+                        <div class="steps-container">
+                              <div class="step-card">
+                                    <div class="step-circle-wrapper">
+                                          <div class="step-circle">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                      stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                                </svg>
+                                                <span class="step-number">1</span>
+                                          </div>
+                                    </div>
+                                    <h3>Choose Product</h3>
+                              </div>
+                              <div class="step-arrow">&rarr;</div>
+                              <div class="step-card">
+                                    <div class="step-circle-wrapper">
+                                          <div class="step-circle">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                      stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                                </svg>
+                                                <span class="step-number">2</span>
+                                          </div>
+                                    </div>
+                                    <h3>Upload Design</h3>
+                              </div>
+                              <div class="step-arrow">&rarr;</div>
+                              <div class="step-card">
+                                    <div class="step-circle-wrapper">
+                                          <div class="step-circle">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                      stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                                </svg>
+                                                <span class="step-number">3</span>
+                                          </div>
+                                    </div>
+                                    <h3>Make Payment</h3>
+                              </div>
+                              <div class="step-arrow">&rarr;</div>
+                              <div class="step-card">
+                                    <div class="step-circle-wrapper">
+                                          <div class="step-circle">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                      stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                </svg>
+                                                <span class="step-number">4</span>
+                                          </div>
+                                    </div>
+                                    <h3>Production</h3>
+                              </div>
+                              <div class="step-arrow">&rarr;</div>
+                              <div class="step-card">
+                                    <div class="step-circle-wrapper">
+                                          <div class="step-circle">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                      stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                                </svg>
+                                                <span class="step-number">5</span>
+                                          </div>
+                                    </div>
+                                    <h3>Quality Check</h3>
+                              </div>
+                              <div class="step-arrow">&rarr;</div>
+                              <div class="step-card">
+                                    <div class="step-circle-wrapper">
+                                          <div class="step-circle">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                      stroke="currentColor">
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                                                      <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2"
+                                                            d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10M13 16h4M17 16a2 2 0 002-2v-5a1 1 0 00-1-1h-3M13 12h4" />
+                                                </svg>
+                                                <span class="step-number">6</span>
+                                          </div>
+                                    </div>
+                                    <h3>Delivery</h3>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- Perfect For Every Occasion Section -->
+                  <section class="fans-section" data-aos="fade-up">
+                        <div class="occasions-box">
+                              <div class="fans-section__header" style="justify-content: center; margin-bottom: 24px;">
+                                    <h2 style="font-size: 32px; text-align: center;">Perfect For Every Occasion</h2>
+                              </div>
+                              <div class="occasions-grid">
+                                    <div class="occasion-item active">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                          </svg>
+                                          <span>Weddings</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                                          </svg>
+                                          <span>Church Programs</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                                          </svg>
+                                          <span>School Events</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                          </svg>
+                                          <span>Corporate Events</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                                          </svg>
+                                          <span>Political Campaigns</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 16v2m3-6v6m3-8v8M3 11a5 5 0 0110 0v5H3v-5z" />
+                                          </svg>
+                                          <span>Birthdays</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M4.871 4A17.926 17.926 0 003 12c0 2.9.686 5.64 1.91 8.09M21 12c0 3.827-1.24 7.365-3.328 10.24M21 12c0-3.827-1.24-7.365-3.328-10.24M18 12a6 6 0 11-12 0 6 6 0 0112 0z" />
+                                          </svg>
+                                          <span>Funeral Programs</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                          </svg>
+                                          <span>Product Launches</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                          </svg>
+                                          <span>Conferences</span>
+                                    </div>
+                                    <div class="occasion-item">
+                                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                      d="M12 21l-8.687-10H3.312L12 3l8.688 8h-.625L12 21z" />
+                                          </svg>
+                                          <span>NGO Programs</span>
+                                    </div>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- What Our Customers Say Section -->
+                  <section class="fans-section" style="background-color: #ffffff;" data-aos="fade-up">
+                        <div class="fans-section__header">
+                              <h2>What Our Customers Say</h2>
+                              <a href="index.html#testimonials" class="fans-section__link">View All Reviews &rarr;</a>
+                        </div>
+
+                        <div class="reviews-container">
+                              <div class="reviews-rating-box">
+                                    <h3>4.9</h3>
+                                    <div class="stars">
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                    </div>
+                                    <p>Based on 250+ Reviews</p>
+                              </div>
+                              <div class="reviews-gallery">
+                                    <div class="reviews-gallery-item">
+                                          <img src="assets/img/handfans/fan_customer_review.webp" loading="lazy"
+                                                decoding="async"
+                                                alt="Custom Hand Fans printed for Chalcedony Schools" />
+                                    </div>
+                                    <div class="reviews-gallery-item reviews-gallery-item--video"
+                                          id="playReviewVideoBtn" style="cursor: pointer;">
+                                          <video src="assets/img/handfans/fan_customer_video.mp4" preload="metadata"
+                                                muted playsinline loop></video>
+                                          <div class="reviews-video-overlay">
+                                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                                      <path d="M8 5v14l11-7z" />
+                                                </svg>
+                                          </div>
+                                    </div>
+                              </div>
+                        </div>
+
+                        <!-- Reviews Carousel slider -->
+                        <div class="testimonial-carousel">
+                              <button class="testimonial-carousel__arrow" id="review-prev">&larr;</button>
+                              <div class="testimonial-carousel__content">
+                                    <p class="testimonial-carousel__text" id="review-text">"Dutrun Prints delivered
+                                          beyond our expectations. The fans were beautiful, high quality and delivered
+                                          within 3 days. Very reliable!"</p>
+                                    <p class="testimonial-carousel__author" id="review-author">— Amaka E.</p>
+                                    <p class="testimonial-carousel__event" id="review-event">Wedding Event</p>
+                                    <div class="testimonial-carousel__stars">
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                          <svg viewBox="0 0 20 20">
+                                                <path
+                                                      d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                          </svg>
+                                    </div>
+                              </div>
+                              <button class="testimonial-carousel__arrow" id="review-next">&rarr;</button>
+                        </div>
+                  </section>
+
+                  <!-- FAQs Section -->
+                  <section class="fans-section" style="background-color: #fafafa; border-top: 1px solid #eee;"
+                        data-aos="fade-up">
+                        <div class="fans-section__header">
+                              <h2>Frequently Asked Questions</h2>
+                              <a href="index.html#faq" class="fans-section__link">View All FAQs &rarr;</a>
+                        </div>
+                        <div class="faq-accordion">
+                              <div class="faq-panel">
+                                    <div class="faq-header">
+                                          <h3>1. What is the minimum order quantity?</h3>
+                                          <span class="faq-toggle-icon">+</span>
+                                    </div>
+                                    <div class="faq-body">
+                                          <p>Our minimum order quantity for custom printed hand fans is 100 pieces per
+                                                design shape.</p>
+                                    </div>
+                              </div>
+                              <div class="faq-panel">
+                                    <div class="faq-header">
+                                          <h3>2. How long will it take to complete my order?</h3>
+                                          <span class="faq-toggle-icon">+</span>
+                                    </div>
+                                    <div class="faq-body">
+                                          <p>Standard production and delivery timeline is 3–4 working days within Abuja.
+                                                For orders outside Abuja, shipping might take an extra 1–2 days.</p>
+                                    </div>
+                              </div>
+                              <div class="faq-panel">
+                                    <div class="faq-header">
+                                          <h3>3. How do I place an order?</h3>
+                                          <span class="faq-toggle-icon">+</span>
+                                    </div>
+                                    <div class="faq-body">
+                                          <p>You can use our Instant Price Calculator above to configure your order
+                                                choices, and click "PROCEED TO ORDER". This will automatically open a
+                                                WhatsApp chat with all details populated so you can finish alignment
+                                                with our support team.</p>
+                                    </div>
+                              </div>
+                              <div class="faq-panel">
+                                    <div class="faq-header">
+                                          <h3>4. What payment methods do you accept?</h3>
+                                          <span class="faq-toggle-icon">+</span>
+                                    </div>
+                                    <div class="faq-body">
+                                          <p>We accept bank transfers, card payments via secure links (Paystack), and
+                                                other direct bank options. Payment is fully protected.</p>
+                                    </div>
+                              </div>
+                              <div class="faq-panel">
+                                    <div class="faq-header">
+                                          <h3>5. What artwork format should I upload?</h3>
+                                          <span class="faq-toggle-icon">+</span>
+                                    </div>
+                                    <div class="faq-body">
+                                          <p>We prefer high-resolution vector formats such as PDF, Adobe Illustrator
+                                                (.ai), Photoshop (.psd), EPS, or high-res PNG/JPG files. If you do not
+                                                have a design, our creative design team will draft a free customized
+                                                design for you!</p>
+                                    </div>
+                              </div>
+                        </div>
+                  </section>
+
+                  <!-- Modals (Consistent with main site layout) -->
+                  <div id="contactModal" class="modal" aria-hidden="true">
+                        <div class="modal-content contact-modal-content">
+                              <span class="close" id="closeContactModalBtn">&times;</span>
+                              <h3 class="quote-modal-title">Contact Dutrun Prints</h3>
+                              <p class="body2" style="margin-bottom: 14px;">Tell us what you need and we will respond
+                                    quickly with the best next step.</p>
+                              <form id="contactForm" class="contact-form">
+                                    <div class="contact-form-grid">
+                                          <div class="contact-form-group">
+                                                <label for="contactFullName">Full Name</label>
+                                                <input id="contactFullName" name="full_name" type="text" required />
+                                          </div>
+                                          <div class="contact-form-group">
+                                                <label for="contactEmail">Email Address</label>
+                                                <input id="contactEmail" name="email" type="email" required />
+                                          </div>
+                                          <div class="contact-form-group">
+                                                <label for="contactPhone">Phone Number</label>
+                                                <input id="contactPhone" name="phone" type="tel" required />
+                                          </div>
+                                          <div class="contact-form-group">
+                                                <label for="contactService">Service Interest</label>
+                                                <select id="contactService" name="service_interest" required>
+                                                      <option value="">Select service</option>
+                                                      <option value="Printing">Printing</option>
+                                                      <option value="Branding">Branding</option>
+                                                      <option value="Large Format Printing">Large Format Printing
+                                                      </option>
+                                                      <option value="Packaging">Packaging</option>
+                                                      <option value="Other">Other</option>
+                                                </select>
+                                          </div>
+                                          <div class="contact-form-group full">
+                                                <label for="contactSubject">Subject</label>
+                                                <input id="contactSubject" name="subject" type="text"
+                                                      placeholder="What would you like help with?" required />
+                                          </div>
+                                          <div class="contact-form-group full">
+                                                <label for="contactMessage">Message</label>
+                                                <textarea id="contactMessage" name="message"
+                                                      placeholder="Share your project details, quantity, timeline, and any design preferences."
+                                                      required></textarea>
+                                          </div>
+                                    </div>
+                                    <div id="contactFormFeedback" class="contact-feedback" aria-live="polite"></div>
+                                    <button class="button button-normal" type="submit">Send Message</button>
+                              </form>
+                        </div>
+                  </div>
+
+                  <!-- Payment Success Modal -->
+                  <div id="paymentSuccessModal" class="modal" aria-hidden="true">
+                        <div class="modal-content contact-modal-content"
+                              style="text-align: center; padding: 40px 20px;">
+                              <span class="close" id="closeSuccessModalBtn">&times;</span>
+                              <div style="font-size: 48px; color: #4CAF50; margin-bottom: 16px;">
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                              </div>
+                              <h3 class="quote-modal-title" style="margin-bottom: 12px; color: #2A2F35;">Payment
+                                    Successful!</h3>
+                              <p class="body2" id="successOrderMessage" style="margin-bottom: 16px; color: #6C7A87;">
+                                    Your order and design request have been received successfully.</p>
+                              <div
+                                    style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px; margin-bottom: 24px;">
+                                    <p class="body2" style="margin-bottom: 4px; color: #6C7A87;">Transaction ID</p>
+                                    <p class="body1" id="successTxId"
+                                          style="font-weight: 600; color: #2A2F35; font-family: monospace;"></p>
+                                    <p class="body2" style="margin: 12px 0 4px; color: #6C7A87;">Job Number</p>
+                                    <p class="body1" id="successJobNo"
+                                          style="font-weight: 600; color: #2A2F35; font-family: monospace;"></p>
+                              </div>
+                              <p class="body2" style="margin-bottom: 24px; color: #6C7A87;">We have received your order
+                                    details. You can also chat with us on WhatsApp to follow up.</p>
+                              <button class="button button-normal" id="btnSuccessWhatsApp" style="width: 100%;">Chat on
+                                    WhatsApp</button>
+                        </div>
+                  </div>
+
+                  <!-- Video Review Modal -->
+                  <div id="videoModal" class="modal" aria-hidden="true">
+                        <div class="modal-content video-modal-content">
+                              <span class="close video-modal-close" id="closeVideoModalBtn">&times;</span>
+                              <div class="video-wrapper">
+                                    <video id="reviewModalVideo" src="assets/img/handfans/fan_customer_video.mp4"
+                                          controls></video>
+                              </div>
+                        </div>
+                  </div>
+
+                  <!-- Footer (Consistent with main site) -->
+                  <footer class="footer" id="footer">
+                        <div class="footer-inner">
+                              <div class="footer-top">
+                                    <div class="footer-top__left">
+                                          <img alt="logo" height="52" src="assets/img/DUTRUN LOGO.webp" width="214"
+                                                loading="lazy" decoding="async" />
+                                          <div class="footer-socialIcons">
+                                                <a href="https://www.instagram.com/dutrunprints/" target="_blank">
+                                                      <img alt="instagram" height="29"
+                                                            src="data:image/png;base64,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"
+                                                            width="29" />
+                                                </a>
+                                                <a href="" target="_blank">
+                                                      <img alt="x" height="29"
+                                                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAACxLAAAsSwGlPZapAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAjUSURBVHgB7Z2Ncdw2EIWfU4HTAV1B7A7OFcSqQFIFsSoQVYHlCqRUIKcCKRXIqYDXgZ0KXoAhNbpIuuMuFiAACt8M52ZsEqSIJfAWP7tAo9FoNBqNRqPRaDQajdfCG0SA5Mb9/O4O/9u54y0aKfjpju/T8debN2/uYMRkAK7iT9zPOcZKbyzP1h0XzhCuEUiQAbiK79zPjTveo1ECW3d8dIawhZJfoMRV/rH7uUer/JLo3HHv6uYTlKhagOkGN2iUzIlrCf6Uniw2gKnZ919+E3hl44XiB2l3oDGAAU3s1cJ3ZwAfJCeKNMCk9js0auH9VGdx8F8/H/mMzLhnuGTd9DDgrr8R3GNADFxBmycF/3BHVg/A3f8t/2+UNdHDgLv+XHGvDazw5a9tcEdWMeju33E0xpoweVDUVb7nElZcIbd7Cr9CZtwznLAevJ8e/NG4a4+p5x5WePgra3pAxsDRjQ79G72oC2ntfsCK4CYl6IF7lstAW+V3NOidufJnxwEEhWwxDjz8RCZY9iCVfzffEcD0d93C4IK7ex+sY/VcwAt0yDw8PI16naE8zkIrf8K/1w45UbQ258gMy9IDPQy4678wArBCHRtFudK+7QsUsAw9YHK/qHf39gIr1OGVaqcoeyMs91hRZu7xgVsYcNf/wYjACvWoXoA7vxeUqTWsT8zDQJuvH/25YYVhaJvtW0GZqoEULq8HBtrdvegtF6wwHPHqFMrH9lMYVgxULdQLz2ny9Q8BKwxH22y/F5Zboh5QL8XaecakE1uwQhvaZvuzoMxUQjOUHgYom9oNBlZoR9tsXwvK1BqWRGiG0MMAI/n6h4AVxkE8acR69MA1DDCir38IWGEctM22tO/WGFZMoWWaZmVkX/8QsMJ4DFyHHhhon9pdDFhhXFSLSCjz5QcupwcGFuru7QNWGB+tHpCM7S+lB4LXPjBD5XtghWkQv0im0QMhvvcJAmHGRSuwwjQM1DXbkjHylHqghwF3/RUzAStMh3bSKIUekAjNHga4kLu3D1hhWlSLSCjru7V64NBI3NLLuKMDK0zPRvEsUiEVQw/4fytqajcEWGF6Bsbvu1W7l/jcNx+YZxl3dGCFy5BiEcnAMD1Q7NRuCLDC5Ujhy2sHnq5p2E/HwirfAytclhSLSBbbvcQCN6jMPXOMjSExUUW34NjPz03M+DI/GtfnS57Ft2DZt8o9ZYmNITHxfbZ3y0R991SpcxtCVGWGwNGdLa7yo8A8pFhEkmQ3Mxec2g0BVpiPFGP7Ub9Spl9uZmbubyhNA+yi1QMdZBtEP8TQA4r7ZaU2DbCLf7G3lOuBrfu5EJxq1gN83LVbfci8kg3A07lDrAecEVy6n6+CMoP1wGQ8pi3bJVG6AXhOqOu7e4zRtA/xieF6wBtPh5VQsgZ4irjvTqUHOLp7PSqiZg3wlBulHjgVnKrVA/9iZdRkAB0UkUicEXxDZD0waYw7rIiaDMCzoWIRiasw38/fzZym1QNHGOMirYKaNMAuH6XpUlLoAcrmIIpgTRpglysK5+wnPXAkODX2HEQV1GoAHXR99x3mB4k66DSG1wPfUDm1GoDH6wHNIFGPeT2wUeoB72lsUTG1aoBdjibFP8vUxPu+u5s5VaMxvB4odlh4rRpgF40e8BNMEj1wpdQDkjmIIlmDAaRYRNJBrwfEiZpKYg0G4PHNsGZ8QFJhWj3gz92iMtagAR7wzfs7adDq16IHXoMGeOBUE7F8Rw/MXaPRGNXpgbUYwIXUE9hFWGEd9PMFc3MQ9cDy6WGEsp3HYo3BgpJazT1r7Rrg6zThY4KPq3zez5yaYg4iKXMaoGYDEGfHlCCssC0UWbo5ehGqJe6xWasI3EI2oCNGuIikw2vTAyyPgYbdu4K/N4UeyLZncO75ausCltrn5/XAZua0KvTA2rqA09SV/3AfxB0f2KLW9QMshx4GOO7h6xTnS7Z9pQh0FRVYYRn0MMDHDZwpIpEUndQKVpifaxjg8y85RSSSjaK8jgvGD4IV5sWacHnfy/6kKEMyqldsUitYYT4GpgvWlCKdTZF6AFaYh4G2ypd8tSnS2RSX1ApWuDyqGH97nlkqtFJEItkoykuuB2CFy3MCA9Tn4YkdiaSopFawwmXpYYBhsXlD9MDcV1uMHoAVLkcPA7QFZh64Uj0AK1wGa1TuGG5VinQ2GnfzkNcSDKwwPVZfP2Zg5tjpbLLrAVhhWgaWF5g5djob1S5iRk5yCStMx8Ayo3IPjJ/OJpsegBWmYylfP4QUKj6LHoAVpsG0kJPLJGESr/qZnul2prwsegBWGJ8eBrhsHp6N4rlS6AGJu3kQWGFcehjg8kmYBsb/ahfVA7DCeFh9/WPmIcUikmNFeaZNJrDCOAwsx9cPIfZXm2I6+kVghXYGlunuaYm9iCTFdPQzYIU21pSBK8VXGzPJ5YvACm1Ysm1n3VCxhxRfbVI9MFdmyo0hZ9PWqCA4ikZxs7sgl+7vEq/x59h1HDKan5qt7VQGoZjbGCK5YQg9DLCAnLszmHckG9+PWA/ACvUEf/XT/c5ZPiZtEwPKlqctbgBWX7/oDFxPGJgwFZ3gXYn0AKxQzkC7r18bqkUksaFgfARWKGOg3d0rItt2AEXrAVgRvIBVZdsOxDS1bYUHpqPnrpW4gT9w2OUQ75N/oWxprL7S2WLMNzC3pTwJB96jdzF/PXStJD7A9sD/nYVW/oQXjR3qp4MitGxsJsP7iOcxDWZjKUgM4O89/35hHOjxw6AbrIcNM+qBPYkz/5m9bu4EjosiVFOijWKY7Z5Fw4TOCAasKFniK2HrKv/d3EnSGEHVxsN/xYjqTDxRwHE9W1Z3pyFG9PV7NFHCJJG1G/l58AhEiA2g6lBnr4tTaShbjypOoCv4Gq0lKBVfJ6fasPlBiwU4Dv1617BDowT8gM+R5st/IChSqL/RJDKqz5tXOVuMX/2HkMr32JYLTUyDRX7p028YPYVs8+QrxzfzW4yjs9+Mw/CNRqPRaDQajUaj0Wg0Xhn/AS2jD9LULg2EAAAAAElFTkSuQmCC"
+                                                            width="29" />
+                                                </a>
+                                                <a href="" target="_blank">
+                                                      <img alt="linkedin" height="29"
+                                                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAACxLAAAsSwGlPZapAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAASxSURBVHgB7d3/cds2GMbxx70OkE5QZoK6GygT1JkgygRNJmg8QZ0JIk8Qd4JqAzsTmJ0g3kB9YUL1nS2LIAGDZN/v5w7Hf2jZPjwCSfwgJAAAAAAA4MWJRtjtdis7/GYlHBsrr4SptFZurPx1cnKy0UCDAmAV39jhi7qKx/y0Vs6HBCE5AFb5p3b4W3zbl+CTheA85cSkAMRv/rWo/CVZWwgu+05KDcCtums9luPOymsLwd2xk35QD6v8taj8JQqt9brvpN4AqLvbxzL11l3vJcBagO/i2r9Ud3YJ+OnYCSkB2AmLZQE4WscplwD8jxEA5wiAcwTAOQLgHAFwjgA4RwCcIwDO/ah5aNXNaglCt/Op6H6uYsoAhGHKz1YuDg1ZxgkoH6y8E17MVGMBV1be941Vx98fgvBVDEmP0jcWMEUAruxvemvkB5iRNN7cBoNaKx81kP0PrR2S5rhhmNotwPsxU5f3mJsw3NxagK3yfBaKqhmAm9iUZ32GUFTNAPTe8ScgAIXVDEArzE7NAJwqHzeAhdUMQKN8jVBUzQC8iquKc7BGobDa/QBbexJ4oxFib+CtMMjc+gFWGa3AH0JxU8wH+Bq/zcns/FD5a6G4KQIQ7uSv46LTo0JQrISRwE/Ci5h6aVirrnv3Rg/9BPsJIftX0PDol2GOw8GoiLWBOIoAOEcAnCMAzhEA5+ayLmCJtla+qXt8vdPDfIdXsTRWftHMX6pZMwD3rzPVeD8rrTcwTDn/pvFC/8NzQ9dbdf/DJmVKe2BP0SEMZ+rWN6y0NLtyvihDGENI/D1rZbCf3xz4zO+5nxs/O/RsXu8q6vubuAfot1X3wsWNMoU5kVZ+VTc1vsQUuWwE4LjLMHyd2tynss+7sEMIQquJEYDnhcpf64XEGdJhbkSrCRGAw25esvL3YggGLZMrjQA81apipVgIwtPR4OVypRCApy4KLGAZJN4TTLLmgQA8UvqGb4BJWgECMBMWvK3y104ORgDmJaendBQCRMChgXvKz/9dD9vkBeFeYb9d25UKCPcf9rq2qjhmQAB6WIX8qe5lVYeEQUOzNZ4TgvC20NNDuAysVAgXAPcI33orYZu8Dwmn32+pF1uKXFUfBwnA88LilNWA8xt1m2rmIgBTi0O/Kd/8x852mQtgYz9Etb4IAnBYzjrEM+VrVQkBeCR+gxuNV2IJOy3AhHLfZNIUuBn8R5UQgKca5VvMekYC8FSJymu0EATAOQLgHAFwjgA4RwCcIwDOEQDnCIBzBMA5AuAcAXCOADhHAJwjAM4RAOcIgHMEwDkC4BwBcI4AOEcAnCMAzhEA5wiAcwTAOQLgHAFwjgA4V3PjyFZ5L0Lc77zRZ6u8FyyslL+4czuDv+EeO4c6x86hOIoAOEcAnCMAzhEA5wiAcwTAOQLgXEoAZrHDJUbprbuUAEyymxWK6K27lABU38cGxfTuop4yFhAGYW61oNef4j+v+3Yx6W0B4vvrz4Wl2aRsYdPbAuxZS7CxwzthCVorb4oGICAEi9AqsfKDQf0AcUftj5rBvvc4aKsBlR8MagH2rCVo1M1aCa1B2GCBG8TptOoq/jJuPwsAAAAAAHDQvwXGHe7ZNg3rAAAAAElFTkSuQmCC"
+                                                            width="29" />
+                                                </a>
+                                          </div>
+                                    </div>
+                                    <div class="footer-top__right">
+                                          <span>Contact Us</span>
+                                          <div class="footer-tel">
+                                                <a href="tel:+234707 429 0975">+234 707 429 0975</a>, <a
+                                                      href="tel:+234 806 702 0308">+234 806 702 0308</a>
+                                          </div>
+                                          <a class="footer-mail" href="mailto:info@dutrun.com.ng"
+                                                target="_blank">info@dutrun.com.ng</a>
+                                          <p class="footer-addr">
+                                                Suite A16/17, Nkwegu plaza,<br />Area 3, Garki, Abuja.
+                                          </p>
+                                    </div>
+                              </div>
+                        </div>
+                  </footer>
+            </div>
+      </div>
+
+      <!-- Scripts -->
+      <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+      <script src="assets/js/analytics.js" defer></script>
+      <script src="assets/js/web-push.js" defer></script>
+      <script>
+            AOS.init();
+
+            // Mobile Menu Toggle Script
+            (function () {
+                  const header = document.querySelector('.header');
+                  const nav = header?.querySelector('.nav');
+                  const hamburger = header?.querySelector('.hamburger');
+                  if (!header || !nav || !hamburger) return;
+
+                  nav.id = nav.id || 'primary-menu';
+                  hamburger.setAttribute('aria-controls', nav.id);
+                  const setAria = () =>
+                        hamburger.setAttribute('aria-expanded', nav.classList.contains('nav-open') ? 'true' : 'false');
+
+                  const toggleMenu = () => {
+                        hamburger.classList.toggle('active');
+                        nav.classList.toggle('nav-open');
+                        setAria();
+                  };
+
+                  hamburger.addEventListener('click', toggleMenu);
+
+                  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+                        nav.classList.remove('nav-open');
+                        hamburger.classList.remove('active');
+                        setAria();
+                  }));
+
+                  window.addEventListener('resize', () => {
+                        if (window.innerWidth > 960) {
+                              nav.classList.remove('nav-open');
+                              hamburger.classList.remove('active');
+                              setAria();
+                        }
+                  });
+
+                  setAria();
+            })();
+
+            // Interactive Price Calculator Script
+            (function () {
+                  // Helper to generate a unique, professional transaction reference ID
+                  function generateTransactionId() {
+                        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                        let rand = '';
+                        for (let i = 0; i < 6; i++) {
+                              rand += chars.charAt(Math.floor(Math.random() * chars.length));
+                        }
+                        const today = new Date();
+                        const yyyy = today.getFullYear();
+                        const mm = String(today.getMonth() + 1).padStart(2, '0');
+                        const dd = String(today.getDate()).padStart(2, '0');
+                        return `DUT-${yyyy}${mm}${dd}-${rand}`;
+                  }
+
+                  // DOM elements
+                  const selectShape = document.getElementById('calc-shape');
+                  const selectQty = document.getElementById('calc-qty');
+                  const selectPrinting = document.getElementById('calc-printing');
+                  const selectLocation = document.getElementById('calc-location');
+                  const selectAddress = document.getElementById('calc-address');
+                  const selectName = document.getElementById('calc-name');
+                  const selectEmail = document.getElementById('calc-email');
+                  const selectPhone = document.getElementById('calc-phone');
+
+                  const displaySubtotal = document.getElementById('summary-subtotal');
+                  const displayDelivery = document.getElementById('summary-delivery');
+                  const displayTotal = document.getElementById('summary-total');
+                  const btnProceed = document.getElementById('btn-proceed');
+
+                  function calculatePrice() {
+                        const shape = selectShape.value;
+                        let qty = parseInt(selectQty.value);
+
+                        // Fallback logic for real-time calculations if input is empty or invalid
+                        if (isNaN(qty) || qty < 100) {
+                              qty = 100;
+                        }
+
+                        const location = selectLocation.value;
+
+                        // Base rate calculation based on quantity:
+                        // 100 to 499 pieces = ₦900 per piece
+                        // 500 pieces and above = ₦850 per piece
+                        let baseRate = 900;
+                        if (qty >= 500) {
+                              baseRate = 850;
+                        }
+
+                        const ratePerPiece = baseRate;
+
+                        // Calculate subtotal
+                        const subtotal = ratePerPiece * qty;
+
+                        // Delivery cost
+                        let delivery = 0;
+                        const deliveryToBeCommunicated = location === 'outside_nigeria';
+                        if (location === 'outside_abuja') {
+                              delivery = 7000;
+                        }
+
+                        // Total cost
+                        const total = subtotal + delivery;
+
+                        // Format numbers with commas
+                        displaySubtotal.textContent = '₦' + subtotal.toLocaleString();
+                        displayDelivery.textContent = deliveryToBeCommunicated
+                              ? 'To be communicated'
+                              : delivery === 0 ? 'FREE' : '₦' + delivery.toLocaleString();
+                        displayTotal.textContent = '₦' + total.toLocaleString();
+                  }
+
+                  // Event listeners for selects (change event) and quantity input (input event)
+                  [selectShape, selectPrinting, selectLocation].forEach(el => {
+                        el.addEventListener('change', calculatePrice);
+                  });
+
+                  selectQty.addEventListener('input', calculatePrice);
+                  selectQty.addEventListener('change', calculatePrice);
+
+                  // Custom Visual Controls Glue Code
+                  // 1. Shape Cards Selector (Selected from the #calculator-shapes grid)
+                  const shapeCards = document.querySelectorAll('#calculator-shapes .shape-card');
+                  const selectedShapeName = document.getElementById('selected-shape-name');
+                  shapeCards.forEach(card => {
+                        card.addEventListener('click', () => {
+                              shapeCards.forEach(c => {
+                                    c.classList.remove('active');
+                                    c.setAttribute('aria-pressed', 'false');
+                              });
+                              card.classList.add('active');
+                              card.setAttribute('aria-pressed', 'true');
+                              const shapeVal = card.dataset.shape;
+                              selectShape.value = shapeVal;
+                              if (selectedShapeName) {
+                                    selectedShapeName.textContent = shapeVal;
+                              }
+                              selectShape.dispatchEvent(new Event('change'));
+
+                              // Smooth scroll down to the calculator specifications section
+                              const calcSection = document.getElementById('calculator');
+                              if (calcSection) {
+                                    calcSection.scrollIntoView({ behavior: 'smooth' });
+                              }
+                        });
+                  });
+
+                  // 2. Quantity Preset & Plus/Minus Selectors
+                  const btnMinus = document.getElementById('qty-minus');
+                  const btnPlus = document.getElementById('qty-plus');
+                  const qtyPresets = document.querySelectorAll('.qty-preset');
+
+                  function updateQuantityPresets(val) {
+                        qtyPresets.forEach(preset => {
+                              if (parseInt(preset.dataset.preset) === val) {
+                                    preset.classList.add('active');
+                              } else {
+                                    preset.classList.remove('active');
+                              }
+                        });
+                  }
+
+                  if (btnMinus && btnPlus) {
+                        btnMinus.addEventListener('click', () => {
+                              let currentQty = parseInt(selectQty.value) || 100;
+                              let newQty = Math.max(100, currentQty - 50);
+                              selectQty.value = newQty;
+                              selectQty.dispatchEvent(new Event('input'));
+                              selectQty.dispatchEvent(new Event('change'));
+                              updateQuantityPresets(newQty);
+                        });
+
+                        btnPlus.addEventListener('click', () => {
+                              let currentQty = parseInt(selectQty.value) || 100;
+                              let newQty = currentQty + 50;
+                              selectQty.value = newQty;
+                              selectQty.dispatchEvent(new Event('input'));
+                              selectQty.dispatchEvent(new Event('change'));
+                              updateQuantityPresets(newQty);
+                        });
+                  }
+
+                  qtyPresets.forEach(preset => {
+                        preset.addEventListener('click', () => {
+                              const val = parseInt(preset.dataset.preset);
+                              selectQty.value = val;
+                              selectQty.dispatchEvent(new Event('input'));
+                              selectQty.dispatchEvent(new Event('change'));
+                              updateQuantityPresets(val);
+                        });
+                  });
+
+                  // 3. Segment Selectors (Printing, Finishing, Location)
+                  function bindSegmentSelector(selectorId, nativeSelect) {
+                        const selector = document.getElementById(selectorId);
+                        if (!selector) return;
+                        const buttons = selector.querySelectorAll('.segment-btn');
+                        buttons.forEach(btn => {
+                              btn.addEventListener('click', () => {
+                                    buttons.forEach(b => b.classList.remove('active'));
+                                    btn.classList.add('active');
+                                    nativeSelect.value = btn.dataset.value;
+                                    nativeSelect.dispatchEvent(new Event('change'));
+                              });
+                        });
+                  }
+
+                  bindSegmentSelector('printing-selector', selectPrinting);
+                  bindSegmentSelector('location-selector', selectLocation);
+
+                  const HAND_FAN_API_BASE_URL = (window.DUTRUN_API_BASE_URL || 'https://api.dutrun.com.ng/api').replace(/\/$/, '');
+
+                  function setProceedLoading(isLoading, text) {
+                        btnProceed.disabled = isLoading;
+                        btnProceed.textContent = isLoading ? (text || 'PROCESSING...') : 'PROCEED TO ORDER';
+                  }
+
+                  async function submitHandFanOrder(formData) {
+                        const response = await fetch(`${HAND_FAN_API_BASE_URL}/public/hand-fan-orders`, {
+                              method: 'POST',
+                              headers: {
+                                    Accept: 'application/json'
+                              },
+                              body: formData
+                        });
+
+                        const responseBody = await response.json().catch(() => ({}));
+                        if (!response.ok) {
+                              const firstFieldError = responseBody.errors
+                                    ? Object.values(responseBody.errors).flat()[0]
+                                    : null;
+                              throw new Error(firstFieldError || responseBody.message || 'Unable to record this order automatically.');
+                        }
+
+                        return responseBody.data;
+                  }
+
+                  function showPaymentSuccessModal(transactionId, jobNo, message) {
+                        document.getElementById('successTxId').textContent = transactionId || 'Recorded';
+                        document.getElementById('successJobNo').textContent = jobNo || 'Created';
+                        document.getElementById('successOrderMessage').textContent = message || 'Your order and design request have been received successfully.';
+                        const modal = document.getElementById('paymentSuccessModal');
+                        if (modal) {
+                              modal.style.display = 'block';
+                              modal.setAttribute('aria-hidden', 'false');
+                        }
+                  }
+
+                  function resetOrderForm() {
+                        selectQty.value = '100';
+                        selectShape.value = 'Rectangle Fan';
+                        selectPrinting.value = 'single';
+                        selectLocation.value = 'abuja';
+                        selectAddress.value = '';
+                        selectName.value = '';
+                        selectEmail.value = '';
+                        selectPhone.value = '';
+
+                        if (selectedShapeName) {
+                              selectedShapeName.textContent = 'Rectangle Fan';
+                        }
+
+                        shapeCards.forEach(card => {
+                              const isDefaultShape = card.dataset.shape === 'Rectangle Fan';
+                              card.classList.toggle('active', isDefaultShape);
+                              card.setAttribute('aria-pressed', isDefaultShape ? 'true' : 'false');
+                        });
+                        qtyPresets.forEach(btn => btn.classList.toggle('active', btn.dataset.preset === '100'));
+                        document.querySelectorAll('#printing-selector .segment-btn').forEach(b => b.classList.toggle('active', b.dataset.value === 'single'));
+                        document.querySelectorAll('#location-selector .segment-btn').forEach(b => b.classList.toggle('active', b.dataset.value === 'abuja'));
+
+                        designDescInput.value = '';
+                        fileInput.value = '';
+                        designAttachmentInput.value = '';
+                        designAttachments = [];
+                        renderAttachments();
+
+                        progressCard.style.display = 'none';
+                        freeDesignStatus.style.display = 'none';
+                        dropzone.style.display = '';
+                        freeDesignBox.style.display = '';
+                        artworkStatus = { type: null, text: '', file: null };
+
+                        calculatePrice();
+                  }
+
+                  // WhatsApp redirect trigger & Paystack Checkout
+                  btnProceed.addEventListener('click', function () {
+                        const shape = selectShape.value;
+                        const qtyVal = parseInt(selectQty.value);
+
+                        // Strict validation on submit
+                        if (isNaN(qtyVal) || qtyVal < 100) {
+                              alert('Minimum order quantity is 100 pieces. Please enter a valid quantity.');
+                              selectQty.focus();
+                              return;
+                        }
+
+                        const nameVal = selectName.value.trim();
+                        if (!nameVal) {
+                              alert('Please enter your full name for the checkout.');
+                              selectName.focus();
+                              return;
+                        }
+
+                        const emailVal = selectEmail.value.trim();
+                        if (!emailVal || !emailVal.includes('@')) {
+                              alert('Please enter a valid email address for receipt delivery.');
+                              selectEmail.focus();
+                              return;
+                        }
+
+                        const phoneVal = selectPhone.value.trim();
+                        if (!phoneVal) {
+                              alert('Please enter your phone number.');
+                              selectPhone.focus();
+                              return;
+                        }
+
+                        const addressVal = selectAddress.value.trim();
+                        if (!addressVal) {
+                              alert('Please enter your delivery address.');
+                              selectAddress.focus();
+                              return;
+                        }
+
+                        // Check artwork status
+                        if (!artworkStatus.type) {
+                              alert('Please upload your artwork or click "Request Free Design" before proceeding to order.');
+                              const artworkSection = document.querySelector('.calc-artwork-section');
+                              if (artworkSection) {
+                                    artworkSection.scrollIntoView({ behavior: 'smooth' });
+                              }
+                              return;
+                        }
+
+                        if (artworkStatus.type === 'uploading') {
+                              alert('Please wait for the artwork upload to complete.');
+                              return;
+                        }
+
+                        if (artworkStatus.type === 'uploaded' && !artworkStatus.file) {
+                              alert('Please reselect your artwork file before proceeding.');
+                              return;
+                        }
+
+                        if (artworkStatus.type === 'requested' && !document.getElementById('calc-design-desc').value.trim()) {
+                              alert('Please enter the design wording and preferences for the design department.');
+                              document.getElementById('calc-design-desc').focus();
+                              return;
+                        }
+
+                        // WhatsApp redirect trigger & Paystack Checkout
+                        if (typeof PaystackPop === 'undefined' || typeof PaystackPop.setup !== 'function') {
+                              alert('The payment gateway is still loading. Please try again in a few seconds.');
+                              return;
+                        }
+
+                        const printingText = selectPrinting.options[selectPrinting.selectedIndex].text;
+                        const locationText = selectLocation.options[selectLocation.selectedIndex].text;
+
+                        const totalText = displayTotal.textContent;
+                        const numericTotal = parseInt(totalText.replace(/[^\d]/g, ''));
+                        const txRefId = generateTransactionId();
+
+                        // Compile artwork/design details for dynamic inclusion
+                        let artworkDetailsText = '';
+                        if (artworkStatus.type === 'uploaded') {
+                              artworkDetailsText = artworkStatus.text;
+                        } else if (artworkStatus.type === 'requested') {
+                              const descText = document.getElementById('calc-design-desc').value.trim() || 'No specifications provided';
+                              const attachedFilesNames = designAttachments.map(f => `"${f.name}"`).join(', ');
+                              artworkDetailsText = `Requested Free Design\n` +
+                                    `  • Design Specifications: ${descText}\n` +
+                                    `  • Attachments: ${attachedFilesNames || 'None'}`;
+                        }
+
+                        let paymentCompleted = false;
+                        setProceedLoading(true, 'OPENING CHECKOUT...');
+
+                        const paystackKey = window.DUTRUN_PAYSTACK_PUBLIC_KEY || "pk_live_77a28889d1f6587973ace62f689e0fa49d5c53f4";
+
+                        // Trigger Paystack Inline Checkout
+                        const handler = PaystackPop.setup({
+                              key: paystackKey,
+                              email: emailVal,
+                              amount: numericTotal * 100, // Paystack amount in kobo
+                              currency: "NGN",
+                              ref: txRefId,
+                              metadata: {
+                                    custom_fields: [
+                                          {
+                                                display_name: "Customer Name",
+                                                variable_name: "customer_name",
+                                                value: nameVal
+                                          },
+                                          {
+                                                display_name: "Phone Number",
+                                                variable_name: "phone_number",
+                                                value: phoneVal
+                                          },
+                                          {
+                                                display_name: "Order Description",
+                                                variable_name: "description",
+                                                value: `${qtyVal}x Custom Hand Fans (${shape})`
+                                          }
+                                    ]
+                              },
+                              callback: function (response) {
+                                    paymentCompleted = true;
+                                    console.log("Payment successful:", response);
+
+                                    const transRef = response.reference || response.trxref || txRefId;
+                                    const transId = response.transaction || response.id || response.reference || transRef;
+
+                                    const formData = new FormData();
+                                    formData.append('name', nameVal);
+                                    formData.append('email', emailVal);
+                                    formData.append('phone', phoneVal);
+                                    formData.append('delivery_address', addressVal);
+                                    formData.append('shape', shape);
+                                    formData.append('quantity', String(qtyVal));
+                                    formData.append('printing_option', selectPrinting.value);
+                                    formData.append('printing_label', printingText);
+                                    formData.append('delivery_region', selectLocation.value);
+                                    formData.append('delivery_label', locationText);
+                                    formData.append('transaction_ref', transRef);
+                                    formData.append('gateway_transaction_id', transId);
+                                    formData.append('gateway_status', response.status || 'successful');
+                                    formData.append('gateway_amount', String(numericTotal));
+                                    formData.append('gateway_payload', JSON.stringify(response || {}));
+                                    formData.append('client_total', String(numericTotal));
+
+                                    if (artworkStatus.type === 'uploaded') {
+                                          formData.append('design_option', 'submitted');
+                                          formData.append('artwork_files[]', artworkStatus.file, artworkStatus.file.name);
+                                    } else {
+                                          const descText = document.getElementById('calc-design-desc').value.trim();
+                                          formData.append('design_option', 'requested');
+                                          formData.append('design_description', descText);
+                                          designAttachments.forEach(file => {
+                                                formData.append('design_attachments[]', file, file.name);
+                                          });
+                                    }
+
+                                    // Compile details for WhatsApp order delivery notifications
+                                    const message = `Hello Dutrun Prints, I have successfully paid ₦${numericTotal.toLocaleString()} via Paystack for Custom Hand Fans!\n\n` +
+                                          `• Transaction Ref: ${transRef}\n` +
+                                          `• Gateway Trans ID: ${transId}\n` +
+                                          `• Payment Status: SUCCESS\n\n` +
+                                          `Order Details:\n` +
+                                          `• Customer: ${nameVal}\n` +
+                                          `• Email: ${emailVal}\n` +
+                                          `• Phone: ${phoneVal}\n` +
+                                          `• Shape: ${shape}\n` +
+                                          `• Quantity: ${qtyVal} Pieces\n` +
+                                          `• Printing: ${printingText}\n` +
+                                          `• Delivery Location: ${locationText}\n` +
+                                          `• Delivery Address: ${addressVal}\n` +
+                                          `• Artwork Status: ${artworkDetailsText}\n\n`;
+
+                                    setProceedLoading(true, 'RECORDING ORDER...');
+                                    submitHandFanOrder(formData)
+                                          .then(order => {
+                                                const recordedMessage = `${message}` +
+                                                      `System Record:\n` +
+                                                      `• Job Number: ${order.job_no || 'N/A'}\n` +
+                                                      `• Invoice Number: ${order.invoice_no || 'N/A'}\n\n` +
+                                                      `Please confirm receipt and let me know the next steps. Thank you!`;
+                                                const waUrl = `https://wa.me/2347074290975?text=${encodeURIComponent(recordedMessage)}`;
+
+                                                document.getElementById('btnSuccessWhatsApp').onclick = function () {
+                                                      window.open(waUrl, '_blank');
+                                                };
+                                                showPaymentSuccessModal(transId, order.job_no);
+                                                // resetOrderForm called in .finally()
+                                          })
+                                          .catch(error => {
+                                                console.error('Order recording failed:', error);
+                                                const fallbackMessage = `${message}` +
+                                                      `Automatic order recording failed after payment.\n` +
+                                                      `Reason: ${error.message}\n\n` +
+                                                      `Please create the job manually from this paid order.`;
+                                                const waUrl = `https://wa.me/2347074290975?text=${encodeURIComponent(fallbackMessage)}`;
+                                                document.getElementById('btnSuccessWhatsApp').onclick = function () {
+                                                      window.open(waUrl, '_blank');
+                                                };
+                                                showPaymentSuccessModal(transId, 'PENDING MANUAL CREATION');
+                                          })
+                                          .finally(() => {
+                                                setProceedLoading(false);
+                                                resetOrderForm();
+                                          });
+                              },
+                              onClose: function () {
+                                    if (!paymentCompleted) {
+                                          setProceedLoading(false);
+                                    }
+                              }
+                        });
+                        handler.openIframe();
+                  });
+
+                  // --- Artwork Upload & Free Design Script ---
+                  const dropzone = document.getElementById('artwork-dropzone');
+                  const fileInput = document.getElementById('artwork-file-input');
+                  const btnBrowseTrigger = document.getElementById('btn-browse-trigger');
+                  const progressCard = document.getElementById('upload-progress-card');
+                  const progressFill = document.getElementById('upload-progress-fill');
+                  const uploadedFileName = document.getElementById('uploaded-file-name');
+                  const uploadedFileSize = document.getElementById('uploaded-file-size');
+                  const btnRemoveFile = document.getElementById('btn-remove-file');
+
+                  const freeDesignBox = document.getElementById('free-design-box');
+                  const btnRequestDesign = document.getElementById('btn-request-design');
+                  const freeDesignStatus = document.getElementById('free-design-status');
+                  const btnCancelDesign = document.getElementById('btn-cancel-design');
+
+                  // Request Design Form Specific Elements
+                  const btnAttachFiles = document.getElementById('btn-attach-files');
+                  const designAttachmentInput = document.getElementById('design-attachment-input');
+                  const attachedFilesList = document.getElementById('attached-files-list');
+                  const designDescInput = document.getElementById('calc-design-desc');
+
+                  let artworkStatus = {
+                        type: null, // 'uploaded', 'requested', 'uploading'
+                        text: '',
+                        file: null
+                  };
+
+                  let designAttachments = []; // Array of File objects
+
+                  // Block global browser file drop redirection
+                  window.addEventListener("dragover", function (e) {
+                        e.preventDefault();
+                  }, false);
+                  window.addEventListener("drop", function (e) {
+                        e.preventDefault();
+                  }, false);
+
+                  // Upload Zone Event Handlers
+                  btnBrowseTrigger.addEventListener('click', () => {
+                        fileInput.click();
+                  });
+
+                  fileInput.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (file) handleFile(file);
+                  });
+
+                  ['dragenter', 'dragover'].forEach(eventName => {
+                        dropzone.addEventListener(eventName, (e) => {
+                              e.preventDefault();
+                              dropzone.classList.add('dragover');
+                        }, false);
+                  });
+
+                  ['dragleave', 'drop'].forEach(eventName => {
+                        dropzone.addEventListener(eventName, (e) => {
+                              e.preventDefault();
+                              dropzone.classList.remove('dragover');
+                        }, false);
+                  });
+
+                  dropzone.addEventListener('drop', (e) => {
+                        const dt = e.dataTransfer;
+                        const file = dt.files[0];
+                        if (file) handleFile(file);
+                  });
+
+                  function handleFile(file) {
+                        if (file.size > 50 * 1024 * 1024) {
+                              alert('Maximum file size is 50MB. Please optimize your file and try again.');
+                              return;
+                        }
+
+                        artworkStatus.type = 'uploading';
+                        artworkStatus.text = file.name;
+                        artworkStatus.file = file;
+
+                        dropzone.style.display = 'none';
+                        freeDesignBox.style.display = 'none';
+                        freeDesignStatus.style.display = 'none';
+                        progressCard.style.display = 'flex';
+
+                        // Dynamically update the badge with the file's extension
+                        const fileBadge = document.getElementById('upload-file-icon-badge');
+                        if (fileBadge) {
+                              const ext = file.name.split('.').pop().toUpperCase() || 'FILE';
+                              fileBadge.textContent = ext.substring(0, 4);
+                        }
+
+                        uploadedFileName.textContent = file.name;
+                        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                        uploadedFileSize.textContent = `${sizeMB} MB`;
+
+                        let progress = 0;
+                        progressFill.style.width = '0%';
+
+                        const interval = setInterval(() => {
+                              progress += 10;
+                              progressFill.style.width = `${progress}%`;
+                              if (progress >= 100) {
+                                    clearInterval(interval);
+                                    artworkStatus.type = 'uploaded';
+                                    artworkStatus.text = `Uploaded file "${file.name}" (I will send the file on WhatsApp)`;
+                                    artworkStatus.file = file;
+                              }
+                        }, 100);
+                  }
+
+                  btnRemoveFile.addEventListener('click', () => {
+                        fileInput.value = '';
+                        artworkStatus.type = null;
+                        artworkStatus.text = '';
+                        artworkStatus.file = null;
+                        progressCard.style.display = 'none';
+                        dropzone.style.display = 'block';
+                        freeDesignBox.style.display = 'block';
+                  });
+
+                  // Free Design Form Event Handlers
+                  btnRequestDesign.addEventListener('click', () => {
+                        artworkStatus.type = 'requested';
+                        artworkStatus.text = 'Requesting Free Design (Dutrun Prints team will design)';
+                        artworkStatus.file = null;
+                        dropzone.style.display = 'none';
+                        freeDesignBox.style.display = 'none';
+                        freeDesignStatus.style.display = 'flex';
+                  });
+
+                  btnCancelDesign.addEventListener('click', () => {
+                        artworkStatus.type = null;
+                        artworkStatus.text = '';
+                        artworkStatus.file = null;
+
+                        // Clear description and attachments
+                        designDescInput.value = '';
+                        designAttachments = [];
+                        attachedFilesList.innerHTML = '';
+
+                        freeDesignStatus.style.display = 'none';
+                        dropzone.style.display = 'block';
+                        freeDesignBox.style.display = 'block';
+                  });
+
+                  // Request Design Form: File Attachments Handling
+                  btnAttachFiles.addEventListener('click', () => {
+                        designAttachmentInput.click();
+                  });
+
+                  designAttachmentInput.addEventListener('change', (e) => {
+                        const files = Array.from(e.target.files);
+                        files.forEach(file => addAttachment(file));
+                  });
+
+                  function addAttachment(file) {
+                        if (file.size > 10 * 1024 * 1024) {
+                              alert(`File "${file.name}" is too large. Maximum size per attachment is 10MB.`);
+                              return;
+                        }
+                        if (designAttachments.some(f => f.name === file.name && f.size === file.size)) {
+                              return;
+                        }
+                        designAttachments.push(file);
+                        renderAttachments();
+                  }
+
+                  function renderAttachments() {
+                        attachedFilesList.innerHTML = '';
+                        designAttachments.forEach((file, index) => {
+                              const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                              const fileRow = document.createElement('div');
+                              fileRow.style.cssText = 'display: flex; align-items: center; justify-content: space-between; background-color: rgba(17, 24, 39, 0.6); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(59, 130, 246, 0.2);';
+
+                              fileRow.innerHTML = `
+                                    <div style="display: flex; align-items: center; gap: 8px; min-width: 0; text-align: left;">
+                                          <span style="font-size: 14px;">📄</span>
+                                          <span style="font-size: 12px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px;">${file.name}</span>
+                                          <span style="font-size: 10px; color: #93c5fd;">(${sizeMB} MB)</span>
+                                    </div>
+                                    <button class="btn-remove-attachment" data-index="${index}" type="button" style="background: none; border: none; color: #9ca3af; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 2px; border-radius: 50%;">
+                                          <svg style="width: 14px; height: 14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                          </svg>
+                                    </button>
+                              `;
+
+                              fileRow.querySelector('.btn-remove-attachment').addEventListener('click', (e) => {
+                                    const idx = parseInt(e.currentTarget.getAttribute('data-index'));
+                                    designAttachments.splice(idx, 1);
+                                    renderAttachments();
+                              });
+
+                              attachedFilesList.appendChild(fileRow);
+                        });
+                  }
+
+                  // Drag and Drop Attachment support directly on Free Design Status Form
+                  ['dragenter', 'dragover'].forEach(eventName => {
+                        freeDesignStatus.addEventListener(eventName, (e) => {
+                              e.preventDefault();
+                              freeDesignStatus.style.borderColor = '#60a5fa';
+                              freeDesignStatus.style.backgroundColor = 'rgba(37, 99, 235, 0.25)';
+                        }, false);
+                  });
+
+                  ['dragleave', 'drop'].forEach(eventName => {
+                        freeDesignStatus.addEventListener(eventName, (e) => {
+                              e.preventDefault();
+                              freeDesignStatus.style.borderColor = '#2563eb';
+                              freeDesignStatus.style.backgroundColor = 'rgba(37, 99, 235, 0.15)';
+                        }, false);
+                  });
+
+                  freeDesignStatus.addEventListener('drop', (e) => {
+                        const dt = e.dataTransfer;
+                        const files = Array.from(dt.files);
+                        files.forEach(file => addAttachment(file));
+                  });
+
+                  // Run on page load
+                  calculatePrice();
+            })();
+
+            // Modal Interactions (Consistent with Contact modal trigger)
+            (function () {
+                  const contactModal = document.getElementById('contactModal');
+                  const openContactModalBtns = document.querySelectorAll('.open-contact-modal');
+                  const closeContactModalBtn = document.getElementById('closeContactModalBtn');
+
+                  // Payment Success Modal Elements
+                  const paymentSuccessModal = document.getElementById('paymentSuccessModal');
+                  const closeSuccessModalBtn = document.getElementById('closeSuccessModalBtn');
+
+                  // Video Modal Elements
+                  const videoModal = document.getElementById('videoModal');
+                  const playReviewVideoBtn = document.getElementById('playReviewVideoBtn');
+                  const closeVideoModalBtn = document.getElementById('closeVideoModalBtn');
+                  const reviewModalVideo = document.getElementById('reviewModalVideo');
+
+                  function openModal(modal) {
+                        if (!modal) return;
+                        modal.style.display = 'block';
+                        modal.setAttribute('aria-hidden', 'false');
+                  }
+
+                  function closeModal(modal) {
+                        if (!modal) return;
+                        modal.style.display = 'none';
+                        modal.setAttribute('aria-hidden', 'true');
+                  }
+
+                  openContactModalBtns.forEach(btn => {
+                        btn.addEventListener('click', () => openModal(contactModal));
+                  });
+
+                  closeContactModalBtn?.addEventListener('click', () => closeModal(contactModal));
+                  closeSuccessModalBtn?.addEventListener('click', () => closeModal(paymentSuccessModal));
+
+                  // Video modal handlers
+                  if (playReviewVideoBtn && videoModal && reviewModalVideo) {
+                        playReviewVideoBtn.addEventListener('click', () => {
+                              openModal(videoModal);
+                              reviewModalVideo.play().catch(err => console.log('Autoplay blocked', err));
+                        });
+
+                        const closeVideo = () => {
+                              closeModal(videoModal);
+                              reviewModalVideo.pause();
+                              reviewModalVideo.currentTime = 0;
+                        };
+
+                        closeVideoModalBtn?.addEventListener('click', closeVideo);
+
+                        // Pause preview video if it was playing
+                        const previewVideo = playReviewVideoBtn.querySelector('video');
+                        if (previewVideo) {
+                              playReviewVideoBtn.addEventListener('click', () => {
+                                    previewVideo.pause();
+                              });
+                        }
+                  }
+
+                  // Close on outside click
+                  window.addEventListener('click', (e) => {
+                        if (e.target === contactModal) {
+                              closeModal(contactModal);
+                        }
+                        if (e.target === paymentSuccessModal) {
+                              closeModal(paymentSuccessModal);
+                        }
+                        if (e.target === videoModal) {
+                              if (reviewModalVideo) {
+                                    reviewModalVideo.pause();
+                                    reviewModalVideo.currentTime = 0;
+                              }
+                              closeModal(videoModal);
+                        }
+                  });
+
+                  // Hover play effect for preview video in gallery
+                  if (playReviewVideoBtn) {
+                        const previewVideo = playReviewVideoBtn.querySelector('video');
+                        if (previewVideo) {
+                              playReviewVideoBtn.addEventListener('mouseenter', () => {
+                                    if (!videoModal || videoModal.style.display !== 'block') {
+                                          previewVideo.play().catch(err => console.log('Hover autoplay blocked', err));
+                                    }
+                              });
+                              playReviewVideoBtn.addEventListener('mouseleave', () => {
+                                    previewVideo.pause();
+                              });
+                        }
+                  }
+            })();
+
+            // Reviews Carousel slider script
+            (function () {
+                  const reviews = [
+                        {
+                              text: `"Dutrun Prints delivered beyond our expectations. The fans were beautiful, high quality and delivered within 3 days. Very reliable!"`,
+                              author: "— Amaka E.",
+                              event: "Wedding Event"
+                        },
+                        {
+                              text: `"The custom branded hexagon hand fans were a massive hit at our product launch event! Highly recommend their attention to detail."`,
+                              author: "— Tunde O.",
+                              event: "Corporate Event"
+                        },
+                        {
+                              text: `"Perfect print resolution and highly durable handles. Their support team was fast, helpful, and delivered everything right to our school venue."`,
+                              author: "— Sister Blessing",
+                              event: "School Event"
+                        }
+                  ];
+
+                  let currentReviewIndex = 0;
+                  const reviewText = document.getElementById('review-text');
+                  const reviewAuthor = document.getElementById('review-author');
+                  const reviewEvent = document.getElementById('review-event');
+                  const prevBtn = document.getElementById('review-prev');
+                  const nextBtn = document.getElementById('review-next');
+
+                  if (!reviewText || !reviewAuthor || !reviewEvent || !prevBtn || !nextBtn) return;
+
+                  function updateReview() {
+                        const review = reviews[currentReviewIndex];
+                        reviewText.textContent = review.text;
+                        reviewAuthor.textContent = review.author;
+                        reviewEvent.textContent = review.event;
+                  }
+
+                  prevBtn.addEventListener('click', () => {
+                        currentReviewIndex = (currentReviewIndex - 1 + reviews.length) % reviews.length;
+                        updateReview();
+                  });
+
+                  nextBtn.addEventListener('click', () => {
+                        currentReviewIndex = (currentReviewIndex + 1) % reviews.length;
+                        updateReview();
+                  });
+            })();
+
+            // FAQ Accordion Toggle Script
+            (function () {
+                  const panels = document.querySelectorAll('.faq-panel');
+                  panels.forEach(panel => {
+                        const header = panel.querySelector('.faq-header');
+                        if (!header) return;
+
+                        header.addEventListener('click', () => {
+                              const isOpen = panel.classList.contains('open');
+
+                              // Close all panels
+                              panels.forEach(p => p.classList.remove('open'));
+
+                              // If it wasn't open, open it
+                              if (!isOpen) {
+                                    panel.classList.add('open');
+                              }
+                        });
+                  });
+            })();
+      </script>
+      <script src="https://js.paystack.co/v1/inline.js"></script>
+</body>
+
+</html>

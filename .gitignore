@@ -1,0 +1,16 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Backup and temporary files
+*.old_restore_version
+*.pre_restore_backup
+* - Copy.html
+*.bak
+*.tmp
+
+# Environment & Dependencies
+.env
+.env.*
+node_modules/
+vendor/

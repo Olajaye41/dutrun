@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index Content Editor</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --panel: #ffffff;
+      --line: #d8dde5;
+      --text: #1c2430;
+      --muted: #667085;
+      --accent: #0057b8;
+      --danger: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    .top {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+    button, .file-label {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .danger { border-color: #f5c6c0; color: var(--danger); }
+    .file-label input { display: none; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(300px, 1fr)); gap: 14px; }
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .section > header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .items { max-height: 72vh; overflow: auto; padding: 10px; }
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .id { font-size: 12px; color: var(--muted); margin-bottom: 6px; word-break: break-all; }
+    .orig { font-size: 12px; color: var(--muted); margin-bottom: 8px; white-space: pre-wrap; }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    textarea { min-height: 74px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    img.preview {
+      width: 100%;
+      max-height: 130px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fafafa;
+      margin-bottom: 8px;
+    }
+    .portfolio-gallery-item { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .portfolio-gallery-item input { margin-bottom: 0; }
+    .portfolio-gallery-item button { padding: 6px 10px; }
+    .portfolio-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .upload-row { margin-bottom: 8px; }
+    .upload-row input[type="file"] { width: 100%; }
+    @media (max-width: 1200px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>Index Content Editor</h1>
+      <div class="meta">
+        Edit text, images, and portfolio galleries for <code>index.html</code>. Save output as <code>content-overrides.json</code>.
+      </div>
+      <div class="actions">
+        <button id="reloadBtn">Reload from index.html</button>
+        <label class="file-label">
+          Load index.html file
+          <input id="indexHtmlInput" type="file" accept=".html,text/html" />
+        </label>
+        <button id="setProjectFolderBtn">Set Project Folder</button>
+        <label class="file-label">
+          Import overrides JSON
+          <input id="importInput" type="file" accept=".json,application/json" />
+        </label>
+        <button id="saveFileBtn" class="primary">Save to content-overrides.json</button>
+        <button id="downloadBtn" class="primary">Download content-overrides.json</button>
+      </div>
+      <div id="status" class="meta"></div>
+    </div>
+    <div class="grid">
+      <section class="section">
+        <header id="textHeader">Text Content</header>
+        <div id="textItems" class="items"></div>
+      </section>
+      <section class="section">
+        <header id="imageHeader">Image Content</header>
+        <div id="imageItems" class="items"></div>
+      </section>
+      <section class="section">
+        <header id="portfolioHeader">
+          <span>Portfolio Projects</span>
+          <button id="addProjectBtn">Add Project</button>
+        </header>
+        <div id="portfolioItems" class="items"></div>
+      </section>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const TEXT_SELECTOR = 'h1,h2,h3,h4,h5,h6,p,span,a,li,button,strong,em,small,label,blockquote,option,legend';
+      const state = { texts: [], images: [], portfolioProjects: [] };
+      let overridesFileHandle = null;
+      let projectDirHandle = null;
+      const HANDLE_DB = 'content-editor-handles-v1';
+      const HANDLE_STORE = 'handles';
+      const PROJECT_DIR_KEY = 'project-dir';
+
+      const textItemsEl = document.getElementById('textItems');
+      const imageItemsEl = document.getElementById('imageItems');
+      const portfolioItemsEl = document.getElementById('portfolioItems');
+      const statusEl = document.getElementById('status');
+      const textHeaderEl = document.getElementById('textHeader');
+      const imageHeaderEl = document.getElementById('imageHeader');
+      const portfolioHeaderEl = document.getElementById('portfolioHeader');
+      const indexHtmlInputEl = document.getElementById('indexHtmlInput');
+
+      function normalize(text) { return (text || '').replace(/\s+/g, ' ').trim(); }
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function escapeAttr(value) { return escapeHtml(value).replace(/"/g, '&quot;'); }
+      function supportsFsAccess() { return !!window.showSaveFilePicker; }
+      function supportsDirAccess() { return !!window.showDirectoryPicker; }
+
+      function openHandleDb() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(HANDLE_DB, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(HANDLE_STORE)) db.createObjectStore(HANDLE_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('IndexedDB unavailable'));
+        });
+      }
+
+      async function setStoredHandle(key, value) {
+        const db = await openHandleDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE, 'readwrite');
+          tx.objectStore(HANDLE_STORE).put(value, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Failed saving handle'));
+        });
+        db.close();
+      }
+
+      async function getStoredHandle(key) {
+        const db = await openHandleDb();
+        const result = await new Promise((resolve, reject) => {
+          const tx = db.transaction(HANDLE_STORE, 'readonly');
+          const req = tx.objectStore(HANDLE_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error || new Error('Failed loading handle'));
+        });
+        db.close();
+        return result;
+      }
+
+      async function canUseHandle(handle) {
+        if (!handle || typeof handle.queryPermission !== 'function') return false;
+        const readWrite = { mode: 'readwrite' };
+        let permission = await handle.queryPermission(readWrite);
+        if (permission === 'granted') return true;
+        permission = await handle.requestPermission(readWrite);
+        return permission === 'granted';
+      }
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('Unable to read selected file.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function selectorPath(el) {
+        const parts = [];
+        let node = el;
+        while (node && node.nodeType === 1 && node.tagName.toLowerCase() !== 'html') {
+          const tag = node.tagName.toLowerCase();
+          const siblings = node.parentElement ? Array.from(node.parentElement.children).filter((c) => c.tagName === node.tagName) : [];
+          const idx = siblings.length > 1 ? ':nth-of-type(' + (siblings.indexOf(node) + 1) + ')' : '';
+          parts.unshift(tag + idx);
+          node = node.parentElement;
+        }
+        return parts.join(' > ');
+      }
+
+      function collectPortfolioProjects(indexDoc) {
+        const cards = Array.from(indexDoc.querySelectorAll('#portfolio [data-portfolio-cards] .card'));
+        return cards.map((card) => {
+          const img = card.querySelector('img');
+          const title = card.querySelector('.card-info h4') || card.querySelector('h4');
+          const subtitle = card.querySelector('.card-info span') || card.querySelector('span');
+          const src = img?.getAttribute('src') || '';
+          if (!src) return null;
+          const galleryAttr = (card.getAttribute('data-gallery') || '')
+            .split(',')
+            .map((item) => item.trim())
+            .filter(Boolean);
+          const gallery = galleryAttr.length ? galleryAttr : [src];
+          return {
+            title: normalize(title?.textContent || 'Project'),
+            subtitle: normalize(subtitle?.textContent || ''),
+            image: src,
+            gallery: gallery
+          };
+        }).filter(Boolean);
+      }
+
+      function collectFromIndexDoc(indexDoc) {
+        const texts = [];
+        const images = [];
+
+        indexDoc.querySelectorAll(TEXT_SELECTOR).forEach((el) => {
+          if (el.children.length > 0) return;
+          const value = normalize(el.textContent);
+          if (!value) return;
+          texts.push({ index: texts.length, selector: selectorPath(el), original: value, value: value });
+        });
+
+        indexDoc.querySelectorAll('img').forEach((img) => {
+          const src = img.getAttribute('src') || '';
+          const alt = img.getAttribute('alt') || '';
+          const width = img.getAttribute('width') || '';
+          const height = img.getAttribute('height') || '';
+          images.push({
+            index: images.length,
+            selector: selectorPath(img),
+            src: src,
+            alt: alt,
+            width: width,
+            height: height,
+            naturalWidth: 0,
+            naturalHeight: 0
+          });
+        });
+
+        return { texts, images, portfolioProjects: collectPortfolioProjects(indexDoc) };
+      }
+
+      function loadImageDimensions(images) {
+        images.forEach((item) => {
+          if (!item.src) return;
+          const probe = new Image();
+          probe.onload = function () {
+            item.naturalWidth = probe.naturalWidth || 0;
+            item.naturalHeight = probe.naturalHeight || 0;
+            const dim = document.getElementById('imgDim-' + item.index);
+            if (dim) dim.textContent = dimensionText(item);
+          };
+          probe.onerror = function () {
+            const dim = document.getElementById('imgDim-' + item.index);
+            if (dim) dim.textContent = dimensionText(item);
+          };
+          probe.src = item.src;
+        });
+      }
+
+      function dimensionText(item) {
+        const declared = (item.width || '?') + ' x ' + (item.height || '?');
+        const natural = (item.naturalWidth || '?') + ' x ' + (item.naturalHeight || '?');
+        return 'Declared: ' + declared + ' | Natural: ' + natural;
+      }
+
+      function render() {
+        textItemsEl.innerHTML = '';
+        imageItemsEl.innerHTML = '';
+        portfolioItemsEl.innerHTML = '';
+        textHeaderEl.textContent = 'Text Content (' + state.texts.length + ')';
+        imageHeaderEl.textContent = 'Image Content (' + state.images.length + ')';
+        portfolioHeaderEl.querySelector('span').textContent = 'Portfolio Projects (' + state.portfolioProjects.length + ')';
+
+        state.texts.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'item';
+          card.innerHTML =
+            '<div class="id">#' + item.index + ' | ' + escapeHtml(item.selector) + '</div>' +
+            '<div class="orig">Current: ' + escapeHtml(item.original) + '</div>' +
+            '<textarea data-text-index="' + item.index + '">' + escapeHtml(item.value) + '</textarea>';
+          textItemsEl.appendChild(card);
+        });
+
+        state.images.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'item';
+          card.innerHTML =
+            '<div class="id">#' + item.index + ' | ' + escapeHtml(item.selector) + '</div>' +
+            '<img class="preview" src="' + escapeAttr(item.src) + '" alt="preview" />' +
+            '<div class="orig" id="imgDim-' + item.index + '">' + escapeHtml(dimensionText(item)) + '</div>' +
+            '<input type="text" data-img-src-index="' + item.index + '" value="' + escapeAttr(item.src) + '" placeholder="Image src" />' +
+            '<div class="upload-row"><input type="file" accept="image/*" data-img-file-index="' + item.index + '" /></div>' +
+            '<div class="row">' +
+              '<input type="text" data-img-alt-index="' + item.index + '" value="' + escapeAttr(item.alt) + '" placeholder="Alt text" />' +
+              '<input type="text" data-img-width-index="' + item.index + '" value="' + escapeAttr(item.width) + '" placeholder="Width attr" />' +
+            '</div>' +
+            '<div class="row">' +
+              '<input type="text" data-img-height-index="' + item.index + '" value="' + escapeAttr(item.height) + '" placeholder="Height attr" />' +
+              '<span class="orig">Keep width/height values to preserve layout.</span>' +
+            '</div>';
+          imageItemsEl.appendChild(card);
+        });
+
+        state.portfolioProjects.forEach((project, projectIndex) => {
+          const galleryRows = (project.gallery || []).map((image, galleryIndex) => (
+            '<div class="portfolio-gallery-item">' +
+              '<input type="text" class="gallery-input" data-gallery-item-index="' + galleryIndex + '" value="' + escapeAttr(image) + '" placeholder="Gallery image URL" />' +
+              '<input type="file" accept="image/*" data-gallery-upload="' + projectIndex + '" data-gallery-upload-item="' + galleryIndex + '" />' +
+              '<button type="button" class="danger" data-remove-gallery="' + projectIndex + '" data-remove-gallery-item="' + galleryIndex + '">Remove</button>' +
+            '</div>'
+          )).join('');
+
+          const card = document.createElement('div');
+          card.className = 'item portfolio-item';
+          card.setAttribute('data-project-index', String(projectIndex));
+          card.innerHTML =
+            '<div class="id">Project #' + (projectIndex + 1) + '</div>' +
+            '<img class="preview" src="' + escapeAttr(project.image || '') + '" alt="Project cover" />' +
+            '<input type="text" data-project-title value="' + escapeAttr(project.title || '') + '" placeholder="Project title" />' +
+            '<input type="text" data-project-subtitle value="' + escapeAttr(project.subtitle || '') + '" placeholder="Project subtitle" />' +
+            '<input type="text" data-project-image value="' + escapeAttr(project.image || '') + '" placeholder="Cover image URL" />' +
+            '<div class="upload-row"><input type="file" accept="image/*" data-project-image-upload="' + projectIndex + '" /></div>' +
+            '<div class="orig">Gallery images</div>' +
+            galleryRows +
+            '<div class="portfolio-actions">' +
+              '<button type="button" data-add-gallery="' + projectIndex + '">Add Gallery Image</button>' +
+              '<button type="button" class="danger" data-remove-project="' + projectIndex + '">Delete Project</button>' +
+            '</div>';
+          portfolioItemsEl.appendChild(card);
+        });
+      }
+
+      function syncTextAndImageInputs() {
+        textItemsEl.querySelectorAll('textarea[data-text-index]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-text-index'));
+          if (state.texts[idx]) state.texts[idx].value = el.value;
+        });
+
+        imageItemsEl.querySelectorAll('input[data-img-src-index]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-img-src-index'));
+          if (state.images[idx]) state.images[idx].src = el.value.trim();
+        });
+        imageItemsEl.querySelectorAll('input[data-img-alt-index]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-img-alt-index'));
+          if (state.images[idx]) state.images[idx].alt = el.value;
+        });
+        imageItemsEl.querySelectorAll('input[data-img-width-index]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-img-width-index'));
+          if (state.images[idx]) state.images[idx].width = el.value.trim();
+        });
+        imageItemsEl.querySelectorAll('input[data-img-height-index]').forEach((el) => {
+          const idx = Number(el.getAttribute('data-img-height-index'));
+          if (state.images[idx]) state.images[idx].height = el.value.trim();
+        });
+      }
+
+      function syncPortfolioInputs() {
+        state.portfolioProjects = Array.from(portfolioItemsEl.querySelectorAll('.portfolio-item')).map((item) => {
+          const title = item.querySelector('[data-project-title]')?.value || '';
+          const subtitle = item.querySelector('[data-project-subtitle]')?.value || '';
+          const image = (item.querySelector('[data-project-image]')?.value || '').trim();
+          const gallery = Array.from(item.querySelectorAll('.gallery-input'))
+            .map((input) => input.value.trim())
+            .filter(Boolean);
+          const normalizedGallery = gallery.length ? gallery : (image ? [image] : []);
+          return {
+            title: title.trim() || 'Project',
+            subtitle: subtitle.trim(),
+            image: image || (normalizedGallery[0] || ''),
+            gallery: normalizedGallery
+          };
+        });
+      }
+
+      function buildExportObject() {
+        syncTextAndImageInputs();
+        syncPortfolioInputs();
+        return {
+          generatedAt: new Date().toISOString(),
+          source: 'index.html',
+          texts: state.texts.map((t) => ({ index: t.index, selector: t.selector, value: t.value })),
+          images: state.images.map((i) => ({
+            index: i.index,
+            selector: i.selector,
+            src: i.src,
+            alt: i.alt,
+            width: i.width,
+            height: i.height,
+            note: dimensionText(i)
+          })),
+          portfolioProjects: state.portfolioProjects.map((project) => ({
+            title: project.title,
+            subtitle: project.subtitle,
+            image: project.image,
+            gallery: project.gallery
+          }))
+        };
+      }
+
+      function downloadJson() {
+        const payload = buildExportObject();
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'content-overrides.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        statusEl.textContent = 'Downloaded content-overrides.json';
+      }
+
+      async function saveJsonToProjectFile() {
+        const payload = buildExportObject();
+        const content = JSON.stringify(payload, null, 2);
+
+        if (!supportsFsAccess()) {
+          downloadJson();
+          statusEl.textContent = 'Direct file save is not supported in this browser. Downloaded instead.';
+          return;
+        }
+
+        try {
+          if (projectDirHandle && await canUseHandle(projectDirHandle)) {
+            const fileHandle = await projectDirHandle.getFileHandle('content-overrides.json', { create: true });
+            const writable = await fileHandle.createWritable();
+            await writable.write(content);
+            await writable.close();
+            statusEl.textContent = 'Saved directly to project/content-overrides.json';
+            return;
+          }
+
+          if (!overridesFileHandle) {
+            overridesFileHandle = await window.showSaveFilePicker({
+              suggestedName: 'content-overrides.json',
+              types: [
+                {
+                  description: 'JSON Files',
+                  accept: { 'application/json': ['.json'] }
+                }
+              ]
+            });
+          }
+
+          const writable = await overridesFileHandle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          statusEl.textContent = 'Saved directly to content-overrides.json';
+        } catch (error) {
+          if (error && error.name === 'AbortError') {
+            statusEl.textContent = 'Save canceled.';
+            return;
+          }
+          statusEl.textContent = 'Direct save failed. Please try Download instead.';
+        }
+      }
+
+      async function setProjectFolderForAutoSave() {
+        if (!supportsDirAccess()) {
+          statusEl.textContent = 'Folder access is not supported in this browser.';
+          return;
+        }
+        try {
+          const picked = await window.showDirectoryPicker();
+          if (!picked) return;
+          const permission = await picked.requestPermission({ mode: 'readwrite' });
+          if (permission !== 'granted') {
+            statusEl.textContent = 'Folder permission denied.';
+            return;
+          }
+          projectDirHandle = picked;
+          await setStoredHandle(PROJECT_DIR_KEY, picked);
+          statusEl.textContent = 'Project folder linked. Save now writes to content-overrides.json automatically.';
+        } catch (error) {
+          if (error && error.name === 'AbortError') {
+            statusEl.textContent = 'Folder selection canceled.';
+            return;
+          }
+          statusEl.textContent = 'Unable to link project folder.';
+        }
+      }
+
+      function applyOverrides(overrides) {
+        if (!overrides || typeof overrides !== 'object') return;
+        if (Array.isArray(overrides.texts)) {
+          overrides.texts.forEach((item) => {
+            if (!item || typeof item.value !== 'string') return;
+            const hasSelector = typeof item.selector === 'string' && item.selector;
+            if (typeof item.selector === 'string' && item.selector) {
+              const bySelector = state.texts.find((t) => t.selector === item.selector);
+              if (bySelector) {
+                bySelector.value = item.value;
+                return;
+              }
+            }
+            if (!hasSelector && typeof item.index === 'number' && state.texts[item.index]) {
+              state.texts[item.index].value = item.value;
+            }
+          });
+        }
+        if (Array.isArray(overrides.images)) {
+          overrides.images.forEach((item) => {
+            if (!item) return;
+            const hasSelector = typeof item.selector === 'string' && item.selector;
+            let target = null;
+            if (typeof item.selector === 'string' && item.selector) {
+              target = state.images.find((img) => img.selector === item.selector) || null;
+            }
+            if (!target && !hasSelector && typeof item.index === 'number') {
+              target = state.images[item.index] || null;
+            }
+            if (!target) return;
+            if (typeof item.src === 'string') target.src = item.src;
+            if (typeof item.alt === 'string') target.alt = item.alt;
+            if (typeof item.width === 'string') target.width = item.width;
+            if (typeof item.height === 'string') target.height = item.height;
+          });
+        }
+        if (Array.isArray(overrides.portfolioProjects)) {
+          state.portfolioProjects = overrides.portfolioProjects
+            .map((project) => {
+              const image = typeof project.image === 'string' ? project.image.trim() : '';
+              const gallery = Array.isArray(project.gallery)
+                ? project.gallery.map((value) => String(value || '').trim()).filter(Boolean)
+                : [];
+              const normalizedImage = image || (gallery[0] || '');
+              if (!normalizedImage) return null;
+              return {
+                title: String(project.title || 'Project'),
+                subtitle: String(project.subtitle || ''),
+                image: normalizedImage,
+                gallery: gallery.length ? gallery : [normalizedImage]
+              };
+            })
+            .filter(Boolean);
+        }
+      }
+
+      function applyCollected(collected) {
+        state.texts = collected.texts;
+        state.images = collected.images;
+        state.portfolioProjects = collected.portfolioProjects;
+      }
+
+      async function tryLoadExistingOverrides() {
+        try {
+          const existing = await fetch('content-overrides.json', { cache: 'no-store' });
+          if (!existing.ok) return;
+          const json = await existing.json();
+          applyOverrides(json);
+        } catch (error) {
+          // Optional in local/offline mode.
+        }
+      }
+
+      async function initializeFromIndexHtml(indexHtml, sourceLabel) {
+        const parser = new DOMParser();
+        const indexDoc = parser.parseFromString(indexHtml, 'text/html');
+        const collected = collectFromIndexDoc(indexDoc);
+        applyCollected(collected);
+        await tryLoadExistingOverrides();
+        render();
+        loadImageDimensions(state.images);
+        statusEl.textContent = 'Loaded editor data from ' + sourceLabel;
+      }
+
+      async function initialize() {
+        statusEl.textContent = 'Loading index.html...';
+        try {
+          const indexHtml = await fetch('index.html', { cache: 'no-store' }).then((res) => {
+            if (!res.ok) throw new Error('Unable to load index.html');
+            return res.text();
+          });
+          await initializeFromIndexHtml(indexHtml, 'index.html');
+        } catch (error) {
+          if (window.location.protocol === 'file:') {
+            statusEl.textContent = 'Fetch is blocked in file mode. Use "Load index.html file".';
+            return;
+          }
+          throw error;
+        }
+      }
+
+      document.getElementById('reloadBtn').addEventListener('click', initialize);
+      document.getElementById('downloadBtn').addEventListener('click', downloadJson);
+      document.getElementById('saveFileBtn').addEventListener('click', saveJsonToProjectFile);
+      document.getElementById('setProjectFolderBtn').addEventListener('click', setProjectFolderForAutoSave);
+      document.getElementById('addProjectBtn').addEventListener('click', () => {
+        syncPortfolioInputs();
+        state.portfolioProjects.push({
+          title: 'New Project',
+          subtitle: '',
+          image: '',
+          gallery: []
+        });
+        render();
+      });
+
+      portfolioItemsEl.addEventListener('click', (event) => {
+        const addGalleryBtn = event.target.closest('[data-add-gallery]');
+        if (addGalleryBtn) {
+          syncPortfolioInputs();
+          const projectIndex = Number(addGalleryBtn.getAttribute('data-add-gallery'));
+          if (state.portfolioProjects[projectIndex]) {
+            state.portfolioProjects[projectIndex].gallery.push('');
+            render();
+          }
+          return;
+        }
+
+        const removeGalleryBtn = event.target.closest('[data-remove-gallery]');
+        if (removeGalleryBtn) {
+          syncPortfolioInputs();
+          const projectIndex = Number(removeGalleryBtn.getAttribute('data-remove-gallery'));
+          const galleryIndex = Number(removeGalleryBtn.getAttribute('data-remove-gallery-item'));
+          const project = state.portfolioProjects[projectIndex];
+          if (project && project.gallery[galleryIndex] !== undefined) {
+            project.gallery.splice(galleryIndex, 1);
+            render();
+          }
+          return;
+        }
+
+        const removeProjectBtn = event.target.closest('[data-remove-project]');
+        if (removeProjectBtn) {
+          syncPortfolioInputs();
+          const projectIndex = Number(removeProjectBtn.getAttribute('data-remove-project'));
+          state.portfolioProjects.splice(projectIndex, 1);
+          render();
+        }
+      });
+
+      document.getElementById('importInput').addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const text = await file.text();
+        const json = JSON.parse(text);
+        applyOverrides(json);
+        render();
+        loadImageDimensions(state.images);
+        statusEl.textContent = 'Overrides imported from file.';
+      });
+
+      imageItemsEl.addEventListener('change', async (event) => {
+        const input = event.target.closest('input[data-img-file-index]');
+        if (!input || !input.files || !input.files[0]) return;
+        const idx = Number(input.getAttribute('data-img-file-index'));
+        if (!state.images[idx]) return;
+        try {
+          const dataUrl = await readFileAsDataUrl(input.files[0]);
+          state.images[idx].src = dataUrl;
+          render();
+          loadImageDimensions(state.images);
+          statusEl.textContent = 'Image uploaded for item #' + idx + '.';
+        } catch (error) {
+          statusEl.textContent = 'Image upload failed.';
+        }
+      });
+
+      portfolioItemsEl.addEventListener('change', async (event) => {
+        const projectImageUpload = event.target.closest('input[data-project-image-upload]');
+        if (projectImageUpload && projectImageUpload.files && projectImageUpload.files[0]) {
+          syncPortfolioInputs();
+          const projectIndex = Number(projectImageUpload.getAttribute('data-project-image-upload'));
+          if (state.portfolioProjects[projectIndex]) {
+            try {
+              const dataUrl = await readFileAsDataUrl(projectImageUpload.files[0]);
+              state.portfolioProjects[projectIndex].image = dataUrl;
+              if (!Array.isArray(state.portfolioProjects[projectIndex].gallery)) {
+                state.portfolioProjects[projectIndex].gallery = [];
+              }
+              if (!state.portfolioProjects[projectIndex].gallery.length) {
+                state.portfolioProjects[projectIndex].gallery.push(dataUrl);
+              }
+              render();
+              statusEl.textContent = 'Portfolio cover image updated.';
+            } catch (error) {
+              statusEl.textContent = 'Cover image upload failed.';
+            }
+          }
+          return;
+        }
+
+        const galleryUpload = event.target.closest('input[data-gallery-upload]');
+        if (galleryUpload && galleryUpload.files && galleryUpload.files[0]) {
+          syncPortfolioInputs();
+          const projectIndex = Number(galleryUpload.getAttribute('data-gallery-upload'));
+          const galleryIndex = Number(galleryUpload.getAttribute('data-gallery-upload-item'));
+          const project = state.portfolioProjects[projectIndex];
+          if (!project) return;
+          try {
+            const dataUrl = await readFileAsDataUrl(galleryUpload.files[0]);
+            if (!Array.isArray(project.gallery)) project.gallery = [];
+            project.gallery[galleryIndex] = dataUrl;
+            if (!project.image) project.image = dataUrl;
+            render();
+            statusEl.textContent = 'Portfolio gallery image updated.';
+          } catch (error) {
+            statusEl.textContent = 'Gallery image upload failed.';
+          }
+        }
+      });
+
+      indexHtmlInputEl.addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const indexHtml = await file.text();
+        await initializeFromIndexHtml(indexHtml, file.name || 'selected file');
+      });
+
+      initialize().catch((error) => {
+        statusEl.textContent = 'Error: ' + error.message;
+      });
+
+      (async () => {
+        try {
+          const storedDir = await getStoredHandle(PROJECT_DIR_KEY);
+          if (storedDir && await canUseHandle(storedDir)) {
+            projectDirHandle = storedDir;
+            statusEl.textContent = 'Project folder auto-linked. Save writes directly to content-overrides.json.';
+          }
+        } catch (error) {
+          // Ignore handle restore failures.
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
