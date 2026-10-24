@@ -115,7 +115,7 @@ class PublicHandFanOrderController extends Controller
     private function calculatePricing(array $data): array
     {
         $quantity = (int) $data['quantity'];
-        $baseRate = $quantity >= 500 ? 850 : 900;
+        $baseRate = 1000;
 
         $unitPrice = $baseRate;
         $subtotal = $unitPrice * $quantity;

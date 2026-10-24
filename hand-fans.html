@@ -274,7 +274,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                           d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                               </svg>
-                              <span>Bulk Discounts for 500pcs & Above</span>
+                              <span>Flat ₦1,000 Per Piece, Any Quantity</span>
                         </div>
                         <div class="trust-badge-item">
                               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -509,7 +509,7 @@
                                           <h3>Price Summary</h3>
                                           <div class="calc-summary-row">
                                                 <span>Subtotal</span>
-                                                <span id="summary-subtotal">₦35,000</span>
+                                                <span id="summary-subtotal">₦100,000</span>
                                           </div>
                                           <div class="calc-summary-row">
                                                 <span>Delivery</span>
@@ -521,7 +521,7 @@
                                           </div>
                                           <div class="calc-summary-row total">
                                                 <span>Total</span>
-                                                <span class="orange-text" id="summary-total">₦35,000</span>
+                                                <span class="orange-text" id="summary-total">₦100,000</span>
                                           </div>
                                     </div>
 
@@ -1268,13 +1268,9 @@
 
                         const location = selectLocation.value;
 
-                        // Base rate calculation based on quantity:
-                        // 100 to 499 pieces = ₦900 per piece
-                        // 500 pieces and above = ₦850 per piece
-                        let baseRate = 900;
-                        if (qty >= 500) {
-                              baseRate = 850;
-                        }
+                        // Flat rate: ₦1000 per piece regardless of quantity
+                        // (no quantity-based discounts)
+                        const baseRate = 1000;
 
                         const ratePerPiece = baseRate;
 

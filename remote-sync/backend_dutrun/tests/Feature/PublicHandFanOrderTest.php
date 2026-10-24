@@ -44,12 +44,12 @@ class PublicHandFanOrderTest extends TestCase
             'transaction_ref' => 'DUT-20260803-ABC123',
             'gateway_transaction_id' => '123456789',
             'gateway_status' => 'successful',
-            'gateway_amount' => 90000,
+            'gateway_amount' => 100000,
             'gateway_payload' => json_encode([
                 'status' => 'success',
                 'reference' => 'DUT-20260803-ABC123',
                 'transaction' => '123456789',
-                'amount' => 9000000, // kobo
+                'amount' => 10000000, // kobo
                 'currency' => 'NGN',
                 'customer' => [
                     'email' => 'ada@example.com',
@@ -58,7 +58,7 @@ class PublicHandFanOrderTest extends TestCase
                     'last_name' => 'Customer',
                 ],
             ]),
-            'client_total' => 90000,
+            'client_total' => 100000,
             'artwork_files' => [
                 UploadedFile::fake()->create('hand-fan-artwork.pdf', 256, 'application/pdf'),
             ],
@@ -72,8 +72,8 @@ class PublicHandFanOrderTest extends TestCase
 
         $invoice = Invoice::query()->firstOrFail();
         $this->assertSame('PAID', $invoice->status);
-        $this->assertSame('90000.00', (string) $invoice->total);
-        $this->assertSame('90000.00', (string) $invoice->received);
+        $this->assertSame('100000.00', (string) $invoice->total);
+        $this->assertSame('100000.00', (string) $invoice->received);
         $this->assertSame('0.00', (string) $invoice->balance);
 
         $this->assertDatabaseHas('invoice_payments', [
@@ -173,8 +173,8 @@ class PublicHandFanOrderTest extends TestCase
             'transaction_ref' => 'DUT-20260803-DEF456',
             'gateway_transaction_id' => '987654321',
             'gateway_status' => 'successful',
-            'gateway_amount' => 432000,
-            'client_total' => 432000,
+            'gateway_amount' => 507000,
+            'client_total' => 507000,
             'design_attachments' => [
                 UploadedFile::fake()->image('logo.png'),
             ],
@@ -217,8 +217,8 @@ class PublicHandFanOrderTest extends TestCase
             'design_option' => 'submitted',
             'transaction_ref' => 'DUT-20260803-GHI789',
             'gateway_status' => 'successful',
-            'gateway_amount' => 90000,
-            'client_total' => 90000,
+            'gateway_amount' => 100000,
+            'client_total' => 100000,
             'artwork_files' => [
                 UploadedFile::fake()->create('hand-fan-artwork.pdf', 256, 'application/pdf'),
             ],
@@ -260,7 +260,7 @@ class PublicHandFanOrderTest extends TestCase
                     'id' => 99887766,
                     'status' => 'success',
                     'reference' => 'DUT-20260823-MOCKPAY',
-                    'amount' => 9000000, // 90,000 NGN in kobo
+                    'amount' => 10000000, // 100,000 NGN in kobo
                     'currency' => 'NGN',
                     'customer' => [
                         'email' => 'verified@example.com',
@@ -283,8 +283,8 @@ class PublicHandFanOrderTest extends TestCase
             'transaction_ref' => 'DUT-20260823-MOCKPAY',
             'gateway_transaction_id' => '99887766',
             'gateway_status' => 'success',
-            'gateway_amount' => 90000,
-            'client_total' => 90000,
+            'gateway_amount' => 100000,
+            'client_total' => 100000,
             'artwork_files' => [
                 UploadedFile::fake()->create('fan-artwork.png', 256, 'image/png'),
             ],
