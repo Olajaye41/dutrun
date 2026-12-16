@@ -3727,9 +3727,9 @@ document.addEventListener('DOMContentLoaded', () => {
 <!-- Popup -->
 <div class="handfan-popup-overlay" id="handfanPopup">
   <div class="handfan-popup-content">
-    <button class="handfan-popup-close" id="closeHandfanPopup">&times;</button>
-    <a href="hand-fans.html">
-      <img src="assets/img/handfans/SOCIAL%20MEDIA.webp" alt="Order Custom Hand Fans" loading="lazy" decoding="async" />
+    <button class="handfan-popup-close" id="closeHandfanPopup" aria-label="Close popup">&times;</button>
+    <a href="https://wa.me/message/PTVG4VDEGRJLP1" target="_blank" rel="noopener noreferrer">
+      <img src="assets/img/christmas-2027-calendar-popup.jpg" alt="Dutrun Prints Special Christmas Deals - 2027 Calendar" loading="lazy" decoding="async" />
     </a>
   </div>
 </div>
@@ -3759,14 +3759,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
   // Show the popup after a small delay on visit
   setTimeout(() => {
-    if (!sessionStorage.getItem('handfanPopupShown')) {
+    if (!sessionStorage.getItem('christmasCalendarPopupShown')) {
       popup.classList.add('show');
     }
   }, 1000);
 
   function closePopup() {
     popup.classList.remove('show');
-    sessionStorage.setItem('handfanPopupShown', 'true');
+    sessionStorage.setItem('christmasCalendarPopupShown', 'true');
   }
 
   closeBtn.addEventListener('click', closePopup);
